@@ -30,7 +30,6 @@ export function StudentStep({
   standard,
   section,
   onChange,
-  onAdmissionNumberBlur,
 }: {
   values: StudentFormValues;
   errors: Partial<Record<StudentField, string>>;
@@ -39,7 +38,6 @@ export function StudentStep({
   standard?: Standard;
   section?: ClassSection;
   onChange: (field: StudentField, value: string) => void;
-  onAdmissionNumberBlur: () => void;
 }) {
   const maxDate = getTodayDate();
 
@@ -47,7 +45,7 @@ export function StudentStep({
     <StepIntro
       icon={<UserRound size={19} />}
       title="New student details"
-      copy="Enter the new student's details, including the admission number."
+      copy="Enter the new student's details."
     >
       <section aria-label="Enrolling in" className="enrolling-summary">
         <div className="enrolling-summary-heading">
@@ -71,19 +69,16 @@ export function StudentStep({
       </section>
 
       <div className="student-form">
-        <Field error={errors.admissionNumber} label="Admission Number" required>
+        <Field label="Admission Number">
           <input
-            aria-invalid={Boolean(errors.admissionNumber)}
-            autoComplete="off"
-            placeholder="Enter admission number (e.g. ADM0014)"
-            readOnly={Boolean(savedStudent)}
-            value={values.admissionNumber}
-            onBlur={onAdmissionNumberBlur}
-            onChange={(event) =>
-              onChange("admissionNumber", event.target.value)
-            }
+            aria-describedby="admission-number-help"
+            readOnly
+            value={savedStudent?.admissionNumber || "Auto-generated"}
           />
         </Field>
+        <small className="admission-number-help" id="admission-number-help">
+          Admission number will be generated automatically after saving the student.
+        </small>
         <Field error={errors.firstName} label="First Name" required>
           <input
             autoComplete="given-name"
@@ -143,8 +138,8 @@ export function StudentStep({
           </select>
         </Field>
         {savedStudent && (
-          <div aria-live="polite" className="student-saved-message">
-            Student saved as {savedStudent.admissionNumber}.
+          <div aria-live="polite" className="student-saved-message" role="status">
+            Student admitted successfully! Admission Number: {savedStudent.admissionNumber}
           </div>
         )}
       </div>

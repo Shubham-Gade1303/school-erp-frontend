@@ -1,0 +1,625 @@
+[
+  {
+    "file": "src/API/authApi.ts",
+    "line": 5,
+    "method": "POST",
+    "pathExpression": "\"/auth/login\"",
+    "arguments": "data"
+  },
+  {
+    "file": "src/API/examApi.ts",
+    "line": 8,
+    "method": "GET",
+    "pathExpression": "\"/exams\"",
+    "arguments": ""
+  },
+  {
+    "file": "src/API/examApi.ts",
+    "line": 14,
+    "method": "GET",
+    "pathExpression": "`/exams/academic-year/${academicYearId}/standard/${standardId}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/API/examApi.ts",
+    "line": 19,
+    "method": "POST",
+    "pathExpression": "\"/exams\"",
+    "arguments": "data"
+  },
+  {
+    "file": "src/API/examApi.ts",
+    "line": 22,
+    "method": "PUT",
+    "pathExpression": "`/exams/${id}`",
+    "arguments": "data"
+  },
+  {
+    "file": "src/API/examApi.ts",
+    "line": 25,
+    "method": "DELETE",
+    "pathExpression": "`/exams/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/API/examApi.ts",
+    "line": 28,
+    "method": "GET",
+    "pathExpression": "\"/academic-years\"",
+    "arguments": ""
+  },
+  {
+    "file": "src/API/examApi.ts",
+    "line": 30,
+    "method": "GET",
+    "pathExpression": "\"/standards\"",
+    "arguments": ""
+  },
+  {
+    "file": "src/API/examApi.ts",
+    "line": 33,
+    "method": "GET",
+    "pathExpression": "`/class-sections/academic-year/${academicYearId}/standard/${standardId}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/API/schoolApi.ts",
+    "line": 8,
+    "method": "GET",
+    "pathExpression": "\"/school\"",
+    "arguments": ""
+  },
+  {
+    "file": "src/API/schoolApi.ts",
+    "line": 11,
+    "method": "GET",
+    "pathExpression": "`/school/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/API/schoolApi.ts",
+    "line": 14,
+    "method": "POST",
+    "pathExpression": "\"/school\"",
+    "arguments": "data"
+  },
+  {
+    "file": "src/API/schoolApi.ts",
+    "line": 17,
+    "method": "PUT",
+    "pathExpression": "`/school/${id}`",
+    "arguments": "data"
+  },
+  {
+    "file": "src/API/schoolApi.ts",
+    "line": 19,
+    "method": "DELETE",
+    "pathExpression": "`/school/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 16,
+    "method": "GET",
+    "pathExpression": "\"/academic-years\"",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 18,
+    "method": "GET",
+    "pathExpression": "`/academic-years/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 20,
+    "method": "GET",
+    "pathExpression": "\"/academic-years/active\"",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 22,
+    "method": "POST",
+    "pathExpression": "\"/academic-years\"",
+    "arguments": "data"
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 24,
+    "method": "PUT",
+    "pathExpression": "`/academic-years/${id}`",
+    "arguments": "data"
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 26,
+    "method": "DELETE",
+    "pathExpression": "`/academic-years/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 27,
+    "method": "GET",
+    "pathExpression": "\"/standards\"",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 29,
+    "method": "GET",
+    "pathExpression": "`/class-sections/academic-year/${academicYearId}/standard/${standardId}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 33,
+    "method": "GET",
+    "pathExpression": "`/student-addresses/student/${studentId}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 35,
+    "method": "POST",
+    "pathExpression": "\"/student-addresses\"",
+    "arguments": "data"
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 37,
+    "method": "PUT",
+    "pathExpression": "`/student-addresses/${id}`",
+    "arguments": "data"
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 39,
+    "method": "GET",
+    "pathExpression": "`/documents/student/${studentId}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 49,
+    "method": "POST",
+    "pathExpression": "\"/documents\"",
+    "arguments": "formData, {\r\n    headers: { \"Content-Type\": \"multipart/form-data\" },\r\n    onUploadProgress: (event) => {\r\n      if (event.total) {\r\n        onUploadProgress(\r\n          Math.min(100, Math.round((event.loaded / event.total) * 100)),\r\n        );\r\n      }\r\n    },\r\n  }"
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 63,
+    "method": "PUT",
+    "pathExpression": "`/documents/${id}`",
+    "arguments": "data"
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 71,
+    "method": "PUT",
+    "pathExpression": "`/documents/${id}/file`",
+    "arguments": "formData, {\r\n    headers: { \"Content-Type\": \"multipart/form-data\" },\r\n    onUploadProgress: (event) => {\r\n      if (event.total) {\r\n        onUploadProgress(\r\n          Math.min(100, Math.round((event.loaded / event.total) * 100)),\r\n        );\r\n      }\r\n    },\r\n  }"
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 83,
+    "method": "GET",
+    "pathExpression": "`/documents/${id}/download`",
+    "arguments": "{\r\n    responseType: \"blob\",\r\n  }"
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 97,
+    "method": "DELETE",
+    "pathExpression": "`/documents/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 99,
+    "method": "GET",
+    "pathExpression": "`/student-fees/student/${studentId}/academic-year/${academicYearId}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 103,
+    "method": "GET",
+    "pathExpression": "\"/student-fees\"",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 105,
+    "method": "POST",
+    "pathExpression": "\"/student-fees\"",
+    "arguments": "data"
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 107,
+    "method": "PUT",
+    "pathExpression": "`/student-fees/${id}`",
+    "arguments": "data"
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 109,
+    "method": "GET",
+    "pathExpression": "`/fee-payments/student-fee/${studentFeeId}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 111,
+    "method": "GET",
+    "pathExpression": "\"/fee-payments\"",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 113,
+    "method": "POST",
+    "pathExpression": "\"/fee-payments\"",
+    "arguments": "data"
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 115,
+    "method": "PUT",
+    "pathExpression": "`/fee-payments/${id}`",
+    "arguments": "data"
+  },
+  {
+    "file": "src/services/admissionService.ts",
+    "line": 117,
+    "method": "POST",
+    "pathExpression": "\"/student-admissions\"",
+    "arguments": "data"
+  },
+  {
+    "file": "src/services/attendanceService.ts",
+    "line": 5,
+    "method": "GET",
+    "pathExpression": "`/attendance/date/${attendanceDate}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/attendanceService.ts",
+    "line": 11,
+    "method": "POST",
+    "pathExpression": "\"/attendance\"",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/attendanceService.ts",
+    "line": 15,
+    "method": "PUT",
+    "pathExpression": "`/attendance/${id}`",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/cloudinaryService.ts",
+    "line": 26,
+    "method": "POST",
+    "pathExpression": "`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/auto/upload`",
+    "arguments": "formData, {\r\n        onUploadProgress: (event) => {\r\n          if (event.total)\r\n            onUploadProgress(\r\n              Math.min(100, Math.round((event.loaded / event.total) * 100)),\r\n            );\r\n        },\r\n      }"
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 41,
+    "method": "GET",
+    "pathExpression": "`${studentRecordPaths[type]}/${studentId}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 45,
+    "method": "POST",
+    "pathExpression": "resourcePaths.marks",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 49,
+    "method": "PUT",
+    "pathExpression": "`${resourcePaths.marks}/${id}`",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 56,
+    "method": "DELETE",
+    "pathExpression": "`${resourcePaths.marks}/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 60,
+    "method": "POST",
+    "pathExpression": "resourcePaths.performance",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 70,
+    "method": "PUT",
+    "pathExpression": "`${resourcePaths.performance}/${id}`",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 77,
+    "method": "DELETE",
+    "pathExpression": "`${resourcePaths.performance}/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 81,
+    "method": "POST",
+    "pathExpression": "resourcePaths.activities",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 91,
+    "method": "PUT",
+    "pathExpression": "`${resourcePaths.activities}/${id}`",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 98,
+    "method": "DELETE",
+    "pathExpression": "`${resourcePaths.activities}/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 102,
+    "method": "POST",
+    "pathExpression": "resourcePaths.discipline",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 112,
+    "method": "PUT",
+    "pathExpression": "`${resourcePaths.discipline}/${id}`",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 119,
+    "method": "DELETE",
+    "pathExpression": "`${resourcePaths.discipline}/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 123,
+    "method": "POST",
+    "pathExpression": "resourcePaths.promotion",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 133,
+    "method": "PUT",
+    "pathExpression": "`${resourcePaths.promotion}/${id}`",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 140,
+    "method": "DELETE",
+    "pathExpression": "`${resourcePaths.promotion}/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 144,
+    "method": "GET",
+    "pathExpression": "\"/activities\"",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 148,
+    "method": "GET",
+    "pathExpression": "`/student-marks/exam/${examId}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/studentRecordsService.ts",
+    "line": 152,
+    "method": "GET",
+    "pathExpression": "`/student-performance/exam/${examId}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 17,
+    "method": "GET",
+    "pathExpression": "studentsPath",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 21,
+    "method": "GET",
+    "pathExpression": "`${studentsPath}/${id}`",
+    "arguments": "options"
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 25,
+    "method": "GET",
+    "pathExpression": "`${studentsPath}/admission/${admissionNumber}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 31,
+    "method": "GET",
+    "pathExpression": "`${studentsPath}/admission-number/exists`",
+    "arguments": "{\r\n      params: { value },\r\n    }"
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 43,
+    "method": "GET",
+    "pathExpression": "`${studentsPath}/class-section/${classSectionId}`",
+    "arguments": "options"
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 50,
+    "method": "GET",
+    "pathExpression": "`/student-marks/student/${studentId}`",
+    "arguments": "options"
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 60,
+    "method": "GET",
+    "pathExpression": "`/student-performance/student/${studentId}`",
+    "arguments": "options"
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 70,
+    "method": "GET",
+    "pathExpression": "`/student-activities-participation/student/${studentId}`",
+    "arguments": "options"
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 80,
+    "method": "GET",
+    "pathExpression": "`/disciplinary-records/student/${studentId}`",
+    "arguments": "options"
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 90,
+    "method": "GET",
+    "pathExpression": "`/student-promotion-history/student/${studentId}`",
+    "arguments": "options"
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 100,
+    "method": "GET",
+    "pathExpression": "`/documents/student/${studentId}`",
+    "arguments": "options"
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 107,
+    "method": "GET",
+    "pathExpression": "`${studentsPath}/active`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 111,
+    "method": "POST",
+    "pathExpression": "studentsPath",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 115,
+    "method": "PUT",
+    "pathExpression": "`${studentsPath}/${id}`",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/studentService.ts",
+    "line": 119,
+    "method": "DELETE",
+    "pathExpression": "`${studentsPath}/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/subjectService.ts",
+    "line": 7,
+    "method": "GET",
+    "pathExpression": "subjectsPath",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/subjectService.ts",
+    "line": 11,
+    "method": "GET",
+    "pathExpression": "`${subjectsPath}/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/subjectService.ts",
+    "line": 15,
+    "method": "POST",
+    "pathExpression": "subjectsPath",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/subjectService.ts",
+    "line": 19,
+    "method": "PUT",
+    "pathExpression": "`${subjectsPath}/${id}`",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/subjectService.ts",
+    "line": 23,
+    "method": "DELETE",
+    "pathExpression": "`${subjectsPath}/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/teacherService.ts",
+    "line": 7,
+    "method": "GET",
+    "pathExpression": "teachersPath",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/teacherService.ts",
+    "line": 11,
+    "method": "GET",
+    "pathExpression": "`${teachersPath}/${id}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/teacherService.ts",
+    "line": 15,
+    "method": "GET",
+    "pathExpression": "`${teachersPath}/user/${userId}`",
+    "arguments": ""
+  },
+  {
+    "file": "src/services/teacherService.ts",
+    "line": 19,
+    "method": "POST",
+    "pathExpression": "teachersPath",
+    "arguments": "request"
+  },
+  {
+    "file": "src/services/teacherService.ts",
+    "line": 29,
+    "method": "PUT",
+    "pathExpression": "`${teachersPath}/${id}`",
+    "arguments": "updateRequest"
+  },
+  {
+    "file": "src/services/teacherService.ts",
+    "line": 36,
+    "method": "DELETE",
+    "pathExpression": "`${teachersPath}/${id}`",
+    "arguments": ""
+  }
+]

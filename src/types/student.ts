@@ -1,5 +1,4 @@
 export interface StudentRequest {
-  admissionNumber: string;
   firstName: string;
   middleName?: string;
   lastName: string;
@@ -7,8 +6,14 @@ export interface StudentRequest {
   gender: string;
   bloodGroup?: string;
   classSectionId: number;
-  active: boolean;
 }
+
+export type StudentStatus =
+  | "ACTIVE"
+  | "INACTIVE"
+  | "WITHDRAWN"
+  | "TRANSFERRED"
+  | "GRADUATED";
 
 export interface Student {
   id: number;
@@ -24,6 +29,7 @@ export interface Student {
   standardName: string;
   academicYear: string;
   active: boolean;
+  status?: StudentStatus;
 }
 
 export type StudentResponse = Student;

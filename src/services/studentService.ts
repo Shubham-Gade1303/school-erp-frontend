@@ -8,13 +8,43 @@ import type {
   StudentPromotionHistory,
   StudentRequest,
   StudentResponse,
+  StudentStatus,
 } from "../types/student";
 
 const studentsPath = "/students";
-type RequestOptions = { signal?: AbortSignal };
+type RequestOptions = { signal?: AbortSignal; params?: Record<string, string> };
 
 export function getAllStudents() {
   return axiosClient.get<StudentResponse[]>(studentsPath);
+}
+
+export function getStudentsByStatus(status: StudentStatus) {
+  return axiosClient.get<StudentResponse[]>(`${studentsPath}/status/${status}`);
+}
+
+export function getStudentCountByStatus(status: StudentStatus) {
+  return axiosClient.get<number>(`${studentsPath}/count`, { params: { status } });
+}
+
+export function getClassSectionStudentCountByStatus(
+  classSectionId: number,
+  status: StudentStatus,
+) {
+  return axiosClient.get<number>(
+    `${studentsPath}/class-section/${classSectionId}/count`,
+    { params: { status } },
+  );
+}
+
+export function changeStudentStatus(
+  id: number,
+  status: StudentStatus,
+  reason: string,
+) {
+  return axiosClient.patch<StudentResponse>(`${studentsPath}/${id}/status`, {
+    status,
+    reason,
+  });
 }
 
 export function getStudentById(id: number, options?: RequestOptions) {
@@ -24,15 +54,6 @@ export function getStudentById(id: number, options?: RequestOptions) {
 export function getStudentByAdmissionNumber(admissionNumber: string) {
   return axiosClient.get<StudentResponse>(
     `${studentsPath}/admission/${admissionNumber}`,
-  );
-}
-
-export function checkAdmissionNumberExists(value: string) {
-  return axiosClient.get<{ exists: boolean }>(
-    `${studentsPath}/admission-number/exists`,
-    {
-      params: { value },
-    },
   );
 }
 

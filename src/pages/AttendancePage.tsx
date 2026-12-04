@@ -225,6 +225,7 @@ export function AttendancePage() {
     try {
       const { data } = await getStudentsByClassSection(
         Number(selectedSectionId),
+        { params: { status: "ACTIVE" } },
       );
       setStudents(data);
       setAttendanceByStudent(defaultAttendanceState(data));

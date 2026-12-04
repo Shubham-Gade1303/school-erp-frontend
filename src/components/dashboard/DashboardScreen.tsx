@@ -20,6 +20,8 @@ import type { ExamRecord } from "../../types/exam";
 import type { StudentResponse } from "../../types/student";
 import { getAttendanceByDate } from "../../services/attendanceService";
 import type { FeeCollection } from "../../types/dashboard";
+import { getStudentCountByStatus } from "../../services/studentService";
+import type { StudentStatus } from "../../types/student";
 
 type AttendanceDay = {
   date: string;
@@ -62,6 +64,58 @@ export function DashboardScreen() {
     () => new Date(new Date().getFullYear(), new Date().getMonth(), 1),
   );
   const [selectedDate, setSelectedDate] = useState(today);
+  const [studentStatusCounts, setStudentStatusCounts] =
+    useState<Record<StudentStatus, number | null>>({
+      ACTIVE: null,
+      INACTIVE: null,
+      WITHDRAWN: null,
+      TRANSFERRED: null,
+      GRADUATED: null,
+    });
+  const [studentStatusLoading, setStudentStatusLoading] = useState(true);
+  const [studentStatusError, setStudentStatusError] = useState("");
+
+  async function loadStudentStatusCounts(showLoading = true) {
+    if (showLoading) setStudentStatusLoading(true);
+    setStudentStatusError("");
+    const statuses: StudentStatus[] = [
+      "ACTIVE",
+      "INACTIVE",
+      "WITHDRAWN",
+      "TRANSFERRED",
+      "GRADUATED",
+    ];
+    try {
+      const responses = await Promise.all(
+        statuses.map((status) => getStudentCountByStatus(status)),
+      );
+      setStudentStatusCounts(
+        Object.fromEntries(
+          statuses.map((status, index) => [status, responses[index].data]),
+        ) as Record<StudentStatus, number>,
+      );
+    } catch (error) {
+      setStudentStatusError(
+        error instanceof Error
+          ? error.message
+          : "Unable to load student status counts.",
+      );
+    } finally {
+      setStudentStatusLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
+    void loadStudentStatusCounts();
+    const handleStudentsUpdated = () => void loadStudentStatusCounts(false);
+    window.addEventListener("school-erp:students-updated", handleStudentsUpdated);
+    return () =>
+      window.removeEventListener(
+        "school-erp:students-updated",
+        handleStudentsUpdated,
+      );
+  }, []);
 
   useEffect(() => {
     void loadExams();
@@ -109,11 +163,58 @@ export function DashboardScreen() {
   const statCards = [
     {
       label: "Total Students",
-      value: getMetricValue(dashboard.students),
-      error: dashboard.students.data === null ? dashboard.students.error : null,
+      value: studentStatusLoading
+        ? "…"
+        : studentStatusError
+          ? "N/A"
+          : Object.values(studentStatusCounts).reduce<number>(
+              (total, count) => total + (count ?? 0),
+              0,
+            ),
+      error: studentStatusError || null,
       icon: <GraduationCap />,
       tone: "purple",
-      onRetry: () => void dashboard.refetchStudents(),
+      onRetry: () => void loadStudentStatusCounts(),
+    },
+    {
+      label: "Active Students",
+      value: studentStatusLoading ? "…" : studentStatusError ? "N/A" : (studentStatusCounts.ACTIVE ?? "N/A"),
+      error: studentStatusError || null,
+      icon: <GraduationCap />,
+      tone: "green",
+      onRetry: () => void loadStudentStatusCounts(),
+    },
+    {
+      label: "Inactive Students",
+      value: studentStatusLoading ? "…" : studentStatusError ? "N/A" : (studentStatusCounts.INACTIVE ?? "N/A"),
+      error: studentStatusError || null,
+      icon: <GraduationCap />,
+      tone: "orange",
+      onRetry: () => void loadStudentStatusCounts(),
+    },
+    {
+      label: "Withdrawn Students",
+      value: studentStatusLoading ? "…" : studentStatusError ? "N/A" : (studentStatusCounts.WITHDRAWN ?? "N/A"),
+      error: studentStatusError || null,
+      icon: <GraduationCap />,
+      tone: "red",
+      onRetry: () => void loadStudentStatusCounts(),
+    },
+    {
+      label: "Transferred Students",
+      value: studentStatusLoading ? "…" : studentStatusError ? "N/A" : (studentStatusCounts.TRANSFERRED ?? "N/A"),
+      error: studentStatusError || null,
+      icon: <GraduationCap />,
+      tone: "blue",
+      onRetry: () => void loadStudentStatusCounts(),
+    },
+    {
+      label: "Graduated Students",
+      value: studentStatusLoading ? "…" : studentStatusError ? "N/A" : (studentStatusCounts.GRADUATED ?? "N/A"),
+      error: studentStatusError || null,
+      icon: <GraduationCap />,
+      tone: "purple",
+      onRetry: () => void loadStudentStatusCounts(),
     },
     {
       label: "Total Teachers",

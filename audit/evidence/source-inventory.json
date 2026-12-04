@@ -1,0 +1,2305 @@
+[
+  {
+    "repository": "frontend",
+    "file": ".env",
+    "bytes": 38,
+    "lines": 1,
+    "sha256": "7e849ec5b0bc2823293d8918bd14d89a7cd16ddcfb5b3f889a315c948f4be277"
+  },
+  {
+    "repository": "frontend",
+    "file": ".env.example",
+    "bytes": 61,
+    "lines": 3,
+    "sha256": "593f6099b33cfc618b0e49b81caf8402b46e7c9727a4c582609b7e049caf7ea2"
+  },
+  {
+    "repository": "frontend",
+    "file": ".gitignore",
+    "bytes": 277,
+    "lines": 25,
+    "sha256": "d50ab07e11fa4bf3b1c7c3312e1d7baeab56cca756832ccf40476823ad2a38b7"
+  },
+  {
+    "repository": "frontend",
+    "file": ".oxlintrc.json",
+    "bytes": 253,
+    "lines": 9,
+    "sha256": "3f46d4038fd69c0011da897b887d747e3d66f0bbda8b523a54891fbd473d67ef"
+  },
+  {
+    "repository": "frontend",
+    "file": ".vscode/settings.json",
+    "bytes": 44,
+    "lines": 3,
+    "sha256": "9f46c0b92be738015393f3d975bebbdcc62838d47b61208e8502a225ac4c105d"
+  },
+  {
+    "repository": "frontend",
+    "file": "index.html",
+    "bytes": 384,
+    "lines": 14,
+    "sha256": "4278d4308fbafbe47a0e02b0e2ad0fe18929e53af382249af8759ead0b99fd4e"
+  },
+  {
+    "repository": "frontend",
+    "file": "package-lock.json",
+    "bytes": 120785,
+    "lines": 3421,
+    "sha256": "3d36d532351bfd38de4e6a00697a293c08ef8e5ec9b5a8a743cf1130dae89c78"
+  },
+  {
+    "repository": "frontend",
+    "file": "package.json",
+    "bytes": 1105,
+    "lines": 42,
+    "sha256": "8c41e12bd2d9f44116bc534529d8423872d1105202f1debbce89b31a833b9071"
+  },
+  {
+    "repository": "frontend",
+    "file": "public/favicon.svg",
+    "bytes": 9522,
+    "lines": 1,
+    "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66"
+  },
+  {
+    "repository": "frontend",
+    "file": "public/icons.svg",
+    "bytes": 5055,
+    "lines": 25,
+    "sha256": "7ca2d67c9c3aebf50cdc8709ee8aacf8cdb8cc7ea6325ea94939caef5da1c53d"
+  },
+  {
+    "repository": "frontend",
+    "file": "README.md",
+    "bytes": 2,
+    "lines": 2,
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/.env",
+    "bytes": 38,
+    "lines": 1,
+    "sha256": "7e849ec5b0bc2823293d8918bd14d89a7cd16ddcfb5b3f889a315c948f4be277"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/API/authApi.ts",
+    "bytes": 226,
+    "lines": 6,
+    "sha256": "862622561f94a2774d08fef8b9e555ec6ab666f2b24b77afc25c4d845b20930d"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/API/axiosClient.ts",
+    "bytes": 1012,
+    "lines": 41,
+    "sha256": "3c7334df1ad2a894cf96591e763e8534d6b326ebd3ffb4d4be35c0ecd6a7ba70"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/API/dashboardMockData.ts",
+    "bytes": 6285,
+    "lines": 233,
+    "sha256": "ceb7efcbef44ba75445afb070d896ad5cb3fe5e5ed6396e453b3679539b8b39d"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/API/dashboardService.ts",
+    "bytes": 256,
+    "lines": 9,
+    "sha256": "87cb219e47b901840bd1ff95c54e5d2171979683e5e5e3d39e112e4883b52623"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/API/examApi.ts",
+    "bytes": 1177,
+    "lines": 36,
+    "sha256": "2c7a016769fa069d7ae88710bbf2bcd47fbbdaf4467b7a84d566e46f1d86fac3"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/API/schoolApi.ts",
+    "bytes": 713,
+    "lines": 19,
+    "sha256": "9dfd813641dc660157720255763191d7b7bf5ec2616b67818d5c65d0e585459d"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/API/teacherApi.ts",
+    "bytes": 161,
+    "lines": 8,
+    "sha256": "bcc249d27128dee1295d05326d023b92af6e40866f67559b755553e31bb1d337"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/API/teacherDashboardService.ts",
+    "bytes": 619,
+    "lines": 16,
+    "sha256": "356fce1868c9a562754d49a6de1a719c6b5bd3273fbf34d43e3ed7038f32c232"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/App.css",
+    "bytes": 110175,
+    "lines": 5491,
+    "sha256": "1392f3b1e3d16bb450cc17e88a26ef4a29e404b1e5e85fb76a5e9ca8a1ebbd59"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/App.tsx",
+    "bytes": 27934,
+    "lines": 796,
+    "sha256": "584023aada7eb6680a3cbd80a6504aa37f00b3f64b27f12db2561609d45c5965"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/components/dashboard/DashboardScreen.tsx",
+    "bytes": 34885,
+    "lines": 1162,
+    "sha256": "7f93ca6005b7991c2561b488785b1eca886a1408b7c6a525c295b8585f5b8d40"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/components/DocumentDownloadButton.tsx",
+    "bytes": 1131,
+    "lines": 48,
+    "sha256": "b84318b8f89079c52599dca6f5ea087f334aff8aa9c0e1de083e848e55110cf3"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/components/exams/ExamFormModal.tsx",
+    "bytes": 6971,
+    "lines": 216,
+    "sha256": "cb4c0f43890d7150d6025c7474905754c35df725eee1af1cd2083d49e41b9dd7"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/components/exams/ExamScheduleTable.tsx",
+    "bytes": 4192,
+    "lines": 120,
+    "sha256": "53ac51b1ec9aeedecf2d7a576b4916a1879ee262ab0f7b78cf82b32e03e28327"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/components/exams/ExamStatsCards.tsx",
+    "bytes": 1483,
+    "lines": 50,
+    "sha256": "b0e763734d47f2c63f97779144e5c6dbfe696d97f10a32712832dc72e7c9eccc"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/components/exams/StatusBadge.tsx",
+    "bytes": 306,
+    "lines": 11,
+    "sha256": "b359922aee47121f582b7d2c64e03f72dff8603aec4b22f8e2ec4599d2fb2a8d"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/components/layout/AppLayout.tsx",
+    "bytes": 10405,
+    "lines": 268,
+    "sha256": "4b5069c12e1abcdfd33a16f2348687f9b725ac77e60239893a4fe37a05358d5b"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/components/teacher/TeacherDashboardContent.tsx",
+    "bytes": 8588,
+    "lines": 179,
+    "sha256": "661f6af9c9f3f959df456c679d0b6f0398d1076c8422ef6e71d09230ebc89686"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/components/teacher/TeacherFeaturePlaceholder.tsx",
+    "bytes": 877,
+    "lines": 29,
+    "sha256": "86d36df94af928682e32786719c6697dc12c0316d27708f87d97b71f9bae6509"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/components/teachers/DeleteTeacherDialog.tsx",
+    "bytes": 1194,
+    "lines": 21,
+    "sha256": "1c6ff2979baae8e99dc3b64fa5bb95c25af2661ae59a63a6eac0894baeef5a3f"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/components/teachers/TeacherDetails.tsx",
+    "bytes": 1449,
+    "lines": 30,
+    "sha256": "ad72f64e36d826c90c6a13a81e248769ceab325d9212f654fadec316e8ae2067"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/components/teachers/TeacherForm.tsx",
+    "bytes": 5909,
+    "lines": 191,
+    "sha256": "e626722bcde2d64aec684258305f11e8195514b7700a77e4df57c9d4970cd599"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/components/teachers/TeacherTable.tsx",
+    "bytes": 2121,
+    "lines": 52,
+    "sha256": "1be9fae76db8d0475361318e46e2c243ab0bcb9e721d7263b03438ac52b7ae80"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/context/AuthContext.ts",
+    "bytes": 432,
+    "lines": 16,
+    "sha256": "c2de3af533b424f89d8967373946b01c9e02d16cef69b133fd546b66351a7d2b"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/context/AuthProvider.tsx",
+    "bytes": 2555,
+    "lines": 88,
+    "sha256": "d740396a29967214fdb93b60065be4d935779f9484c3f1979e1e70a8802589bd"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/context/dashboardExamsContext.ts",
+    "bytes": 377,
+    "lines": 14,
+    "sha256": "d528a44d49eb369b806d2b7469cc6ed55bdb9cd7d8a9f6f5ea8b309a6bc5f02d"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/context/DashboardExamsProvider.tsx",
+    "bytes": 2185,
+    "lines": 68,
+    "sha256": "283e7b7810126b83a671f910f952bccab8fdb559503f8a898ff07b1ff7b89d28"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/context/useAuth.ts",
+    "bytes": 265,
+    "lines": 13,
+    "sha256": "3039ccfbc1aa4d74057f497506b117a6f2a939d56e71582a5cd077dc5cf8982c"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/hooks/useDashboard.ts",
+    "bytes": 5744,
+    "lines": 194,
+    "sha256": "d66aebc6ecccb834b7579a40b09e957a8cc76ea8a77936c5460f5840cae4d333"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/hooks/useDashboardExams.ts",
+    "bytes": 355,
+    "lines": 13,
+    "sha256": "784c2fdda66ef32a8ee889cfd2a82a2380d0d254f91991fd9b7682d2884989c8"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/hooks/useExams.ts",
+    "bytes": 5431,
+    "lines": 199,
+    "sha256": "f5363a8bfe5b0c4eb04486ae067daa3a64c595bc3c45f6ac3220f9630f0dc0ee"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/index.css",
+    "bytes": 2166,
+    "lines": 93,
+    "sha256": "24c19fa5cb6f28d7f237a37f690130f5e036dbaecbae780955255ec4f47c3c20"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/main.tsx",
+    "bytes": 441,
+    "lines": 17,
+    "sha256": "467df9ec49a8ffbe81a3b8d8b14dc3190d4a247d59e9c98d18fa50485932276e"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admin/AdmissionPage.css",
+    "bytes": 11384,
+    "lines": 566,
+    "sha256": "e3943318988d54a76ab726972c817a65d9cec366d6813d1342e875e7583df2e2"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admin/AdmissionPage.tsx",
+    "bytes": 61,
+    "lines": 2,
+    "sha256": "b90c5c834b191e8701f300812c05a4a95d434b54345251fe9a73894ec81e085b"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admin/Students.tsx",
+    "bytes": 61446,
+    "lines": 1871,
+    "sha256": "89eeb6a3a22e465fabe2421433c31f134d6bfcd26894aa82c1f1166d3663074f"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admin/Subjects.css",
+    "bytes": 13142,
+    "lines": 763,
+    "sha256": "57fba8cecb5105fb361bd8ee54d88aed989481222502faed238ea503cc8beac9"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admin/Subjects.tsx",
+    "bytes": 28160,
+    "lines": 881,
+    "sha256": "e9cb353948116d80c7907cb62158a68dc707156a49aad0b98b8f56e0a8ab2b49"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admin/Teachers.tsx",
+    "bytes": 8755,
+    "lines": 261,
+    "sha256": "23b3fcc1ea5332127b664ac5f52017ba5ac0e12ebe0db1c4a50d324ab458e4dc"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admin/TeachersPage.css",
+    "bytes": 6060,
+    "lines": 276,
+    "sha256": "2e47fe8fb2860fcdd54c08dfbb60404536b4c408a5b7be1f61f21121b3f4f976"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/AcademicYearsPage.css",
+    "bytes": 6141,
+    "lines": 340,
+    "sha256": "638f48fb7ba2f9deb135fd3d1daae917d40f5f9a1a6c5539239b6d72dc798253"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/AcademicYearsPage.tsx",
+    "bytes": 7484,
+    "lines": 230,
+    "sha256": "c95811ca9745ab35b275835eb6ce3831f03d6d3cfe437df69934ee065a4a5932"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/AdmissionPage.css",
+    "bytes": 17453,
+    "lines": 945,
+    "sha256": "eab92bad32e7f8b3921649d1476d00bcf40ac88b548a359bc7e8e6a6749f0ad9"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/AdmissionPage.tsx",
+    "bytes": 10934,
+    "lines": 309,
+    "sha256": "907e5f2e7a37693b9a4d331643cf39cabbf1e83e6e388dcbed3720c09ffb5fee"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/components/AcademicYearDialog.tsx",
+    "bytes": 4931,
+    "lines": 164,
+    "sha256": "3dc2c54d0a75b77ee5f4cc4a1fd4e628dbe7d03c2d0577d6d013af4ff1479cf0"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/components/DeleteAcademicYearDialog.tsx",
+    "bytes": 1617,
+    "lines": 60,
+    "sha256": "af0c2a56dad99cc6f04f72e522f8c82176cf7e449a32a5db4c335c8ae6175501"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/components/EmptyState.tsx",
+    "bytes": 114,
+    "lines": 4,
+    "sha256": "80c44ff435abff3641ca3f1b0fd2856e25be58bf9c87bbe85badcaa1ee3025c6"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/components/Field.tsx",
+    "bytes": 540,
+    "lines": 27,
+    "sha256": "5bd455525a72d04e625d268323766fe697d1f81549766fb6cbe240aa8668096e"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/components/RecordEditor.tsx",
+    "bytes": 264,
+    "lines": 17,
+    "sha256": "9bed646ecac411af4d6b7f6de0623dd3d0eba4abd5e90368bc1d1f5b4520bf88"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/components/ReviewSection.tsx",
+    "bytes": 348,
+    "lines": 18,
+    "sha256": "fb722b01f5b28797d87e2590704e3c6d8ddac0733ff4883f2ef2ad636502dfe6"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/components/StepIntro.tsx",
+    "bytes": 464,
+    "lines": 27,
+    "sha256": "a034f5cc35dcc710526f3138ca4423b1576d5dc1b7b636b8212851b141722825"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/components/SummaryGrid.tsx",
+    "bytes": 368,
+    "lines": 15,
+    "sha256": "011f0906016600c71141a32bf8c874331c9856e75bef7385d72a08549ebef213"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/hooks/useAdmissionWorkflow.ts",
+    "bytes": 24724,
+    "lines": 793,
+    "sha256": "aff76835d4577ed008d5126b7f938e9948b0c6da3fb12640dd12e638bdb317d5"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/steps/AcademicStep.tsx",
+    "bytes": 2930,
+    "lines": 90,
+    "sha256": "ec96c97eae85ea390f31397295721f655f1d2ba00b9c1a27b205ba3db0aeb87f"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/steps/AddressStep.tsx",
+    "bytes": 1829,
+    "lines": 68,
+    "sha256": "0872bc163411b1d912b5b34c8979e03b93ccb906f4549b483ccf5fc4df729f18"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/steps/AdmissionStep.tsx",
+    "bytes": 1624,
+    "lines": 52,
+    "sha256": "23e5b6a4fcbfa0f4dc7769db3ea2258dc749e56c8fa858ce0d5f8bd5303c4ae1"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/steps/DocumentsStep.tsx",
+    "bytes": 8481,
+    "lines": 257,
+    "sha256": "21937b9eba2fd80fe9421ee2a7b5e92e641fd2faa4d4255e1cb845ea4e52beef"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/steps/FeesStep.tsx",
+    "bytes": 6405,
+    "lines": 207,
+    "sha256": "7b26acbc068f18d370e5a57da021c81ee7a3f68ebd59385c424c50f24e0642f7"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/steps/PaymentStep.tsx",
+    "bytes": 8182,
+    "lines": 230,
+    "sha256": "145557ffa323b0f7e4d22caa03919981c0e5a29c4c602602455c28e8d4ad975a"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/steps/ReviewStep.tsx",
+    "bytes": 4078,
+    "lines": 108,
+    "sha256": "f73953e4ececef19b377c341a547b03ec81537f13770d3054a27fbd50f3afeb2"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/steps/StudentStep.tsx",
+    "bytes": 5124,
+    "lines": 154,
+    "sha256": "c801269d3dbd50e07a19ff042fd51ba1d312f35118d46236f435d2999b6a4647"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/admission/utils/format.ts",
+    "bytes": 1603,
+    "lines": 52,
+    "sha256": "57a05d0e723ef27bd6cc0c59f882508522c5934492dc62ede15118ca13bc63f2"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/AttendancePage.css",
+    "bytes": 12527,
+    "lines": 646,
+    "sha256": "08f99b628b126a77147b1a6250b2b3d38084b504a43d649593ceb02eb95bbcf6"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/AttendancePage.tsx",
+    "bytes": 23894,
+    "lines": 716,
+    "sha256": "0c57ac34641358ad9fca41089a64e1ccfcea16a25a136c58543508406abb10ef"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/ExamsPage.css",
+    "bytes": 11858,
+    "lines": 685,
+    "sha256": "9370ee272b46640f217b42c41b72cc71eb34eab78390badb231cc8012e47f7c5"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/ExamsPage.tsx",
+    "bytes": 12729,
+    "lines": 384,
+    "sha256": "ac7039aae0c59a8737c8d1910f77eee997f50a2b76f99c35b9f8d55383719bc2"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/results/ExaminationResultsPage.css",
+    "bytes": 11171,
+    "lines": 179,
+    "sha256": "bc90559ef70e783de3962102687ec734932b285c4462f2bf4830b3be4e0b0b0b"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/results/ExaminationResultsPage.tsx",
+    "bytes": 33403,
+    "lines": 431,
+    "sha256": "815ca1efa87da79280e2c5f36b5a3cb6918989da9f4012f9442ecc8c140b043a"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/student-records/StudentRecordsManagement.css",
+    "bytes": 11186,
+    "lines": 138,
+    "sha256": "c5301a010aba0299a207be5acd0adb12d061d078d4d586e2bc8b439c0fa6098a"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/pages/student-records/StudentRecordsManagementPage.tsx",
+    "bytes": 39111,
+    "lines": 471,
+    "sha256": "d1880d32ca5e501242a6dbc19218a21506e203b4f12f495198495099caff11dd"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/services/admissionService.ts",
+    "bytes": 4881,
+    "lines": 118,
+    "sha256": "949c3af818b3e6b40458271b02263e8638a9e4a39a76ad325e1d7871fdb997cc"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/services/attendanceService.ts",
+    "bytes": 587,
+    "lines": 17,
+    "sha256": "5d4ca9b3ef3a9964a3bee7001decb98123a92d01ac6dc7b8575766cbe544dca5"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/services/cloudinaryService.ts",
+    "bytes": 2303,
+    "lines": 76,
+    "sha256": "afdf5c342a1f80dffb55a5f3706b98d1f1090dafcfd5c4b2fcbef5d05b7d54ce"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/services/dashboardService.ts",
+    "bytes": 4920,
+    "lines": 166,
+    "sha256": "35188eebec437b21ac03783fc107dde8ca198dd93306a384968d69341bfedd60"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/services/resultService.ts",
+    "bytes": 507,
+    "lines": 18,
+    "sha256": "6e9bfacec5cd693b654f66af7cb4dedae06685af988c46025327313831a802b3"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/services/studentRecordsService.ts",
+    "bytes": 5060,
+    "lines": 183,
+    "sha256": "1e195cec24aef7f24686bf85d028ab13d778f2e0fd688ded37b07000bc5b4be7"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/services/studentService.ts",
+    "bytes": 3439,
+    "lines": 121,
+    "sha256": "814b962a9270d0f03ad4445c1acbbde3d5e5fb91771c2c01d3ddc92599da1a10"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/services/subjectService.ts",
+    "bytes": 774,
+    "lines": 25,
+    "sha256": "a9cd1767a3a096826f6a474f1abf97aea02bbaf2ec8c8c712ded9cd94dd41a67"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/services/teacherService.ts",
+    "bytes": 1108,
+    "lines": 38,
+    "sha256": "85bb3ccbbd8b6b33d57267e0fa3cfc8b2472d1ddc6233f036d6aea465259ca11"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/types/admission.ts",
+    "bytes": 2217,
+    "lines": 110,
+    "sha256": "df939ec9beba93499d0406bd1ac77bc691291db1286992fc4edad7f55ed971cf"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/types/api.ts",
+    "bytes": 1608,
+    "lines": 76,
+    "sha256": "6978718ada29983d5f2fa11ac1bc33996362b5dec1bfdcef3393ec67119489be"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/types/attendance.ts",
+    "bytes": 390,
+    "lines": 18,
+    "sha256": "6f6f36521acec4c5b27e12e8062436cf2e15e99bafcd12727697ae661fe727a3"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/types/dashboard.ts",
+    "bytes": 132,
+    "lines": 7,
+    "sha256": "41d9d00bd63e376deda57d09c215619a076d63623d0c260e7c14db86bca68199"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/types/exam.ts",
+    "bytes": 771,
+    "lines": 40,
+    "sha256": "d45dd55b5ca971021baf979633ece9a52a2d7b9cd9b601cef1f024b16a3471dc"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/types/student.ts",
+    "bytes": 2281,
+    "lines": 106,
+    "sha256": "913bbad94274b5174e58374004326ad977fc0485ab0630e9493609fe6f1daec3"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/types/studentRecords.ts",
+    "bytes": 3372,
+    "lines": 158,
+    "sha256": "805e80ccf33e99d0a3b12b42767cdf38b483b1bd4f06a951ab31a537d7a87892"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/types/subject.ts",
+    "bytes": 292,
+    "lines": 15,
+    "sha256": "e8fdd0aec8f6ca91229771a52be9bbd4d01bcc423fdd95e0b88cc03d62fedae1"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/types/teacher.ts",
+    "bytes": 392,
+    "lines": 20,
+    "sha256": "e3abbb92159a782225f1f89b29f77bf2330bd3ee56953ca12a2e8d84f186f75d"
+  },
+  {
+    "repository": "frontend",
+    "file": "src/utils/resultCalculations.ts",
+    "bytes": 5803,
+    "lines": 176,
+    "sha256": "b6e82ba81e6f45a9eda0be8aec8cc22a451deb5f1f981d7ef787ff39a9685f01"
+  },
+  {
+    "repository": "frontend",
+    "file": "tsconfig.app.json",
+    "bytes": 681,
+    "lines": 27,
+    "sha256": "bbcd078c923aa26585b32222f966a047948210372f3adbf41617e7553ef73e13"
+  },
+  {
+    "repository": "frontend",
+    "file": "tsconfig.json",
+    "bytes": 126,
+    "lines": 8,
+    "sha256": "ad28d132ee48d6e23917cf5827cace785d0fc01a44ca68b0dda51cc8c3fd3f52"
+  },
+  {
+    "repository": "frontend",
+    "file": "tsconfig.node.json",
+    "bytes": 581,
+    "lines": 24,
+    "sha256": "a9e6c7f6fd3ec455a6fe1d4fbb83091e774b62fe116008ab6d8c5e1e88af4629"
+  },
+  {
+    "repository": "frontend",
+    "file": "vite.config.ts",
+    "bytes": 297,
+    "lines": 12,
+    "sha256": "b4e372911c51f0a1188573477c82ba1fb7b14cb03369cf86f62a3b4ce1748228"
+  },
+  {
+    "repository": "frontend",
+    "file": "workflow.md",
+    "bytes": 49871,
+    "lines": 1216,
+    "sha256": "59302d4c1fa9d1a6a8cab5d6e5c42ffbdb6a7691255db4d0e7bd8b57bdf6b3b1"
+  },
+  {
+    "repository": "backend",
+    "file": ".gitattributes",
+    "bytes": 38,
+    "lines": 3,
+    "sha256": "5775a77ad2f6d12dde053a3fb0cca4309189163f0888f4e7e984cd0ab327028b"
+  },
+  {
+    "repository": "backend",
+    "file": ".gitignore",
+    "bytes": 394,
+    "lines": 34,
+    "sha256": "089382e4d7944ab6cb6900a1269678ebff93c00d441ada788cd05a8da182b22b"
+  },
+  {
+    "repository": "backend",
+    "file": ".mvn/wrapper/maven-wrapper.properties",
+    "bytes": 168,
+    "lines": 4,
+    "sha256": "488e1b3f2e641779d4636abf9390845f901e64607261bc3c0b0bfe4fe96e6706"
+  },
+  {
+    "repository": "backend",
+    "file": "HELP.md",
+    "bytes": 2106,
+    "lines": 35,
+    "sha256": "683a516dfafff7a1538aa5286aa11683ea2c0693c8765a3f9dc22cc83fdcbad8"
+  },
+  {
+    "repository": "backend",
+    "file": "mvnw",
+    "bytes": 11790,
+    "lines": 296,
+    "sha256": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02"
+  },
+  {
+    "repository": "backend",
+    "file": "mvnw.cmd",
+    "bytes": 8292,
+    "lines": 190,
+    "sha256": "4a361e1374a3e5ad6d03e18e9adc0cf181ac5058ac6203b76f0ba3b456b56481"
+  },
+  {
+    "repository": "backend",
+    "file": "pom.xml",
+    "bytes": 4280,
+    "lines": 157,
+    "sha256": "4da6c2316cb3d173296dcf28f28362306ddff5368a908ea2c76c1cc563a25706"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/config/SecurityConfig.java",
+    "bytes": 4633,
+    "lines": 129,
+    "sha256": "2517989844da6d5fbae92f57a680e61237c31fa28de2f0ddcd41a6f803fe100e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/AcademicYearController.java",
+    "bytes": 2899,
+    "lines": 92,
+    "sha256": "b1f69a09c5445488ad7da8a994effafae098d4b1b4ec6c3f11b50ae2e39282d5"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/ActivitiesController.java",
+    "bytes": 3463,
+    "lines": 108,
+    "sha256": "5bbcfb959e0de9a2a354137edc178910df71a3a7f9df4d8d5afc0c1c403cd133"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/AnnouncementController.java",
+    "bytes": 4079,
+    "lines": 130,
+    "sha256": "b6b8bd57559d2b2c0618b0f97fc80e4cd2d0e4c59ce97aabb33cb26215345924"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/AuditLogController.java",
+    "bytes": 3301,
+    "lines": 92,
+    "sha256": "26e3d413848cec2fea9c097fbf89fd74149b205f9da30cd84dfb938fea7700a8"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/AuthController.java",
+    "bytes": 784,
+    "lines": 28,
+    "sha256": "32911c04dc286428ae0c70273fd86e57e1d0dad906d25a456beaa63ba0a067aa"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/ClassSectionController.java",
+    "bytes": 3800,
+    "lines": 118,
+    "sha256": "a54044cbb0e72fe417e533a58abbfaed28ac5da0603e80bc9aa0251e7658988e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/ClassSubjectController.java",
+    "bytes": 5169,
+    "lines": 179,
+    "sha256": "a34c76fe9b5d31513d34ad2e173d0712a1478fba62fd478f118dd7df2cae461e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/DocumentController.java",
+    "bytes": 4362,
+    "lines": 112,
+    "sha256": "568b68687ad5e0123a2c239890cdee76127ed0a5e902d62aad6f03d332c670bd"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/ExamController.java",
+    "bytes": 3451,
+    "lines": 111,
+    "sha256": "b78b8bd095953fa17f93224fa6868460f65ca2cfefb5a4844c69e49b0638e597"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/FeePaymentController.java",
+    "bytes": 3992,
+    "lines": 128,
+    "sha256": "7c8379767d75645c1bd21903cfc49f140503411b3771c1a4b87106325b541565"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/NotificationController.java",
+    "bytes": 3771,
+    "lines": 114,
+    "sha256": "5aef4d3b02c4fabed3e440fa289f656654099a2676bd41081f042c8946d130c9"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/ParentsGuardiansController.java",
+    "bytes": 3654,
+    "lines": 125,
+    "sha256": "9732ca0313194f5628bd79871866e246fc9d7c4005696ab78ce483c56ff29499"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/SchoolInformationController.java",
+    "bytes": 2633,
+    "lines": 83,
+    "sha256": "054c20e2c8bcfb9f7bcc6d9c2baa2edbe476dadc8a73eaa2d9c2e1243a4e764c"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/StandardController.java",
+    "bytes": 2420,
+    "lines": 82,
+    "sha256": "d9157d0305c89671b93db87f712959f42dd6bcb406384cbec0283938e77373a5"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/StudentAchievementController.java",
+    "bytes": 4899,
+    "lines": 148,
+    "sha256": "585822608a8d256758ef1364e850551483a2ba8de0b6c0470543179afd469eb9"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/StudentActivitiesParticipationController.java",
+    "bytes": 4013,
+    "lines": 114,
+    "sha256": "1757602a12ed8208aef7fc5f624f68b43727e3bf689c10904ad641c8c4fdb8a6"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/StudentAddressController.java",
+    "bytes": 2864,
+    "lines": 90,
+    "sha256": "1a31b5ffed6df2d073912f9c209bd3b305ee8c58128f2d4a8522036289574eee"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/StudentAdmissionController.java",
+    "bytes": 5683,
+    "lines": 189,
+    "sha256": "446a2642aab7190fac3db112e5b67796f5c13b82a6ef79d6652a57f1ad0f45d9"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/StudentAttendanceController.java",
+    "bytes": 3547,
+    "lines": 106,
+    "sha256": "6747dc2d88653fbc5c362598ab7ec3f1aac312002a236544335d99481202e46f"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/StudentController.java",
+    "bytes": 4253,
+    "lines": 150,
+    "sha256": "0b65637971ba4dbaabd70ecbd58dc0937fe04946d52598745acbae95222c2d99"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/StudentDisciplinaryRecordController.java",
+    "bytes": 4222,
+    "lines": 102,
+    "sha256": "6993357fabddbb75a5f03baef8818d0b0cb2225f7608fd9eb7060df1d450ac4f"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/StudentFeesController.java",
+    "bytes": 4177,
+    "lines": 126,
+    "sha256": "ebef00678dc2b28378b24c1f6a97826d25354bf38219c3dc845f98ee6ffcc150"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/StudentMarksController.java",
+    "bytes": 3809,
+    "lines": 92,
+    "sha256": "1ec99306b40b681e70c85e3b2e335c0b29cd44c5fd487cd6c62546f615d7277d"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/StudentPerformanceSummaryController.java",
+    "bytes": 3740,
+    "lines": 110,
+    "sha256": "990c62d59162059587638134af8ba520d456f12ad787051cc693d7706a3ea8d5"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/StudentPromotionHistoryController.java",
+    "bytes": 4255,
+    "lines": 124,
+    "sha256": "f44b278f97b273d4e506f1246d3b294c2365fe7f2eaa83daa8c474688736b72e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/SubjectController.java",
+    "bytes": 2185,
+    "lines": 74,
+    "sha256": "7fc6d862fbe18ae7d59a45592971f9c661e06c443ce447df5de3f0b72a635fac"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/TeacherClassSubjectAssignmentController.java",
+    "bytes": 5508,
+    "lines": 187,
+    "sha256": "ef1fe1ef1df239011e1d19e7f9404266675bc7b72a6b8cf27ec8684e2049c81b"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/TeacherController.java",
+    "bytes": 3221,
+    "lines": 115,
+    "sha256": "0d766e73318bcf41761227d89a0027c7d0613204cab53fa107cd20643155c055"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/TestController.java",
+    "bytes": 879,
+    "lines": 31,
+    "sha256": "4bd2688722777edf03822ac03a24ffadcea1b83e89d7616c783529516c4af166"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/controller/UserController.java",
+    "bytes": 1089,
+    "lines": 37,
+    "sha256": "9730ff1da73144c535f22f5bcf709c6e16c8a66c0b4d0dcbe30a6e1834b05447"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/AcademicYearRequest.java",
+    "bytes": 839,
+    "lines": 33,
+    "sha256": "4f4ba1c6ef0c4c4e772e7a899824a6c6d8f5759f91c8240d5914959075a99079"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/AcademicYearResponse.java",
+    "bytes": 548,
+    "lines": 33,
+    "sha256": "0873206ab189f9319cdfc12eb592c1937b245e33dc3756e3d581776542304c58"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/ActivitiesRequest.java",
+    "bytes": 624,
+    "lines": 32,
+    "sha256": "fd947eadb77ce5049bb377f8f786a730a7d8a47fdda9a498fc206b81aa61abc0"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/ActivitiesResponse.java",
+    "bytes": 438,
+    "lines": 27,
+    "sha256": "bcbf7a9284a7398989b94aa96530c8dab7d9f3d94575e5c8bf3a8e710ce748cc"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/AnnouncementRequest.java",
+    "bytes": 904,
+    "lines": 34,
+    "sha256": "db89ba552dac6adb22f948c1a280736aae8ed4df392dac253887430b7a09301a"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/AnnouncementResponse.java",
+    "bytes": 549,
+    "lines": 31,
+    "sha256": "3e56c12bb9ee3b13139411b83168dac21faf64c65006da497a930bb492f789dc"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/AuditLogRequest.java",
+    "bytes": 720,
+    "lines": 37,
+    "sha256": "740b5f87e40ac20ad5450a19b8bff22c76405ec4737d1d9d222b24ad47b70d1b"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/AuditLogResponse.java",
+    "bytes": 564,
+    "lines": 34,
+    "sha256": "5dd2d4ca61a2260b14bfe51f6167f50f2315842058dfb5173880880a989c081f"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/ChangePasswordRequest.java",
+    "bytes": 572,
+    "lines": 25,
+    "sha256": "056bc21c874c3cbc878f62e655fc0c26c71a61c136477133e048ebdd74321783"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/ClassSectionRequest.java",
+    "bytes": 802,
+    "lines": 33,
+    "sha256": "357fe065ea1a6acb981894cfb69ecb6fb410290109e91e187a1889679ba8dcd5"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/ClassSectionResponse.java",
+    "bytes": 584,
+    "lines": 36,
+    "sha256": "471eb2836eb157e3816ce63c4281689860c5ce59f6422db79ad6da2082ecc52d"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/ClassSubjectRequest.java",
+    "bytes": 588,
+    "lines": 26,
+    "sha256": "032c763f2a07b4f571f880ed13fdd1e1aaf85d4c15c4a7bc033dd8235a6897ff"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/ClassSubjectResponse.java",
+    "bytes": 537,
+    "lines": 29,
+    "sha256": "f67bfb4bea71bff618a4fdf1f3515aa7f50705f39ece809bf29ccd4128afcfed"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/DocumentRequest.java",
+    "bytes": 786,
+    "lines": 26,
+    "sha256": "abcae95c74787d38c5c7759502b065d709327490955ed8fecfc0db1aafa56a8e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/DocumentResponse.java",
+    "bytes": 1917,
+    "lines": 57,
+    "sha256": "82050c76fc851e96bdbef7d88cbdcbcd5a60c64b4096a557d1a4aa8889771a7c"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/ExamRequest.java",
+    "bytes": 714,
+    "lines": 38,
+    "sha256": "c0545819a438d209c5e0c7b29a0e335223ff061cda85436a9dd22ea71593de87"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/ExamResponse.java",
+    "bytes": 563,
+    "lines": 32,
+    "sha256": "aba57ed4e88604aa494d69102cd7dc6625133b6c647108ebfdb24d23e57d3650"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/FeePaymentRequest.java",
+    "bytes": 948,
+    "lines": 45,
+    "sha256": "f631211d30b5ec7bb905f67cfd46d8e91235484f2c30dc8c4876e950746429eb"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/FeePaymentResponse.java",
+    "bytes": 752,
+    "lines": 38,
+    "sha256": "555d28c481b3910ad2fef8305886e9a584f0c9ad8f41ea2becf4350a4413f3ee"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/LoginRequest.java",
+    "bytes": 448,
+    "lines": 20,
+    "sha256": "fbd29cc762fa379d1b96e2bdca2f7cc66d3811a126ee8a29178232c06ddae064"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/LoginResponse.java",
+    "bytes": 364,
+    "lines": 18,
+    "sha256": "1567951a239fe40c8a47696e79acbd314ddfae2bfe1bb6b68f5d639cf002b602"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/NotificationRequest.java",
+    "bytes": 641,
+    "lines": 32,
+    "sha256": "779475e4ee3e345163ad278868e822b86795967a1f54e3f70037389c0d0fa185"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/NotificationResponse.java",
+    "bytes": 540,
+    "lines": 32,
+    "sha256": "bde650345fe1420ed37e7ed8cf8103e14d55008b7085b1bc42fb2a7bc4451c9d"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/ParentsGuardiansRequest.java",
+    "bytes": 1237,
+    "lines": 40,
+    "sha256": "bcda4b0dae6468228b422f75bbe851dbe44d33d1b3e24682da5575698e4f23cb"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/ParentsGuardiansResponse.java",
+    "bytes": 548,
+    "lines": 33,
+    "sha256": "9e1231effe306d0d37c17e61db1f5d51f543583252863b37ec320e8edc724025"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/ResetPasswordRequest.java",
+    "bytes": 461,
+    "lines": 22,
+    "sha256": "6d7f70f8974c0b4f8a44574b76e58a8d8e0acfccd05b0750f6f9d5336cdb2aea"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/SchoolInformationRequest.java",
+    "bytes": 1606,
+    "lines": 55,
+    "sha256": "bd6c2b5796dd73ac419741556c7117726ba03312fe44b50a90343228061b4901"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/SchoolInformationResponse.java",
+    "bytes": 779,
+    "lines": 47,
+    "sha256": "91f1bda6ec6814c8e25dad0bb577e499d05e8fbc0ff2034e09c0bc9b254bdaf4"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StandardRequest.java",
+    "bytes": 863,
+    "lines": 35,
+    "sha256": "6c9d537d098d10b281b0291d22362637ff6564f07e35438a038aca088a7d08b7"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StandardResponse.java",
+    "bytes": 509,
+    "lines": 30,
+    "sha256": "7e9d77d3d9b78fa2eb48506100bc3bb07ed49da2eb8bfb63e387342f2ec6d928"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentAchievementRequest.java",
+    "bytes": 1013,
+    "lines": 52,
+    "sha256": "4dae651fb28438f3466d546e0968e0f3548b10152e1ad609f3d0836f7484d83e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentAchievementResponse.java",
+    "bytes": 723,
+    "lines": 43,
+    "sha256": "c4ff52d01209e0c4768bc4edf3c28a491edf028f8933d92fb12b7a11229c585e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentActivitiesParticipationRequest.java",
+    "bytes": 746,
+    "lines": 39,
+    "sha256": "3dd8e08db98fcc255c5f7c40d6739f6f948f159124b53dee68b917ea32ca068d"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentActivitiesParticipationResponse.java",
+    "bytes": 629,
+    "lines": 37,
+    "sha256": "a5108290bbc42344c5dcfd847847231a8eb012a6c7e8a20ede5a5f45315cad72"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentAddressRequest.java",
+    "bytes": 718,
+    "lines": 37,
+    "sha256": "201b63c1b35d4d391085af9f0d79555a2ef9fa8266d266f929afc90c1a7e26fb"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentAddressResponse.java",
+    "bytes": 523,
+    "lines": 26,
+    "sha256": "c30c670b052043bceb92884de3b133a014dc4791b85fa2693fa44bcb2155379d"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentAdmissionRequest.java",
+    "bytes": 1149,
+    "lines": 42,
+    "sha256": "a5d478b1071a48effb79a1b69aca2c2fb92904343830023a5a5bc5825a227013"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentAdmissionResponse.java",
+    "bytes": 724,
+    "lines": 38,
+    "sha256": "222db8644afd9163bb3b31525ae81c8034be8f9b392619e78f313ebf059beec2"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentAttendanceRequest.java",
+    "bytes": 645,
+    "lines": 33,
+    "sha256": "5dd462a5523b49639e7261888804ad14050e36cd69cdb2fc256c9296aa5931b7"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentAttendanceResponse.java",
+    "bytes": 508,
+    "lines": 27,
+    "sha256": "b25c50ce6683586eb11ff325c480a03a3c59e4c2229bb818194223bba2c50cab"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentDisciplinaryRecordRequest.java",
+    "bytes": 1198,
+    "lines": 42,
+    "sha256": "921c7301ad62890edc0115fcc5aec91c8d26d477849b266365da16c3c8844c87"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentDisciplinaryRecordResponse.java",
+    "bytes": 668,
+    "lines": 38,
+    "sha256": "01b67d08770df9ed4d8ccfe74d90c06afe456114c91cc7d4d5efc2e1a3ac4dc0"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentFeesRequest.java",
+    "bytes": 909,
+    "lines": 45,
+    "sha256": "ce194f0ad87fe40a8ad19672cd24cf8fb8ab2ad85f637704c1afe86a1084704e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentFeesResponse.java",
+    "bytes": 656,
+    "lines": 33,
+    "sha256": "6b1b5005d51ee7cf105c987ae6686749b41b573f7d5f29679e4d41aca3858cd7"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentMarksRequest.java",
+    "bytes": 783,
+    "lines": 41,
+    "sha256": "c886eead94a22fbf7db18d9d0230741ec6e69072458402c649eb18dc76b44a9a"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentMarksResponse.java",
+    "bytes": 631,
+    "lines": 33,
+    "sha256": "5853cf7dbc26c6ce58a51284289318dbc800d0f217ac581e1a06b1e567089a57"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentPerformanceSummaryRequest.java",
+    "bytes": 396,
+    "lines": 22,
+    "sha256": "a9b52c883c7e8e76a74c4e1d6d24df367953c0410150cd1786596f36c7eab595"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentPerformanceSummaryResponse.java",
+    "bytes": 609,
+    "lines": 31,
+    "sha256": "daba90d997ba3eb87361fa253102416bb48f0a046741ef782435ac170b4495ee"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentPromotionHistoryRequest.java",
+    "bytes": 824,
+    "lines": 44,
+    "sha256": "9e9e4c00856e2d642ab5835d06ff62ee11dd436fc6d0661397f905fbb050c94e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentPromotionHistoryResponse.java",
+    "bytes": 908,
+    "lines": 45,
+    "sha256": "733dddf4326eaf49fa34d11d691eb15af292e39304125c7980d372473fd78bfb"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentRequest.java",
+    "bytes": 1500,
+    "lines": 50,
+    "sha256": "d19e7653d18ac00d95ed5aba2916d96053d4ea4a6b2767755b4cc2148f331190"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/StudentResponse.java",
+    "bytes": 711,
+    "lines": 42,
+    "sha256": "e3fe8384ea942170e95717582fe5be851944ceaa620ef6241d5637074cb8c50f"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/SubjectRequest.java",
+    "bytes": 905,
+    "lines": 38,
+    "sha256": "0727cf73e4b3d28fcfff98dc3727daa866a607a6d7d4b2c07a66035fbb8348e4"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/SubjectResponse.java",
+    "bytes": 413,
+    "lines": 26,
+    "sha256": "98a3cced3ab22a486bcb434bbda2d3d9fd2dca1b4b041ef92b58a274ac1f7d3e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/TeacherClassSubjectAssignmentRequest.java",
+    "bytes": 616,
+    "lines": 27,
+    "sha256": "6259d1d5c5500d90216d3069128b21f3cd2bee0515f917f81d9123a5c3d0b8dc"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/TeacherClassSubjectAssignmentResponse.java",
+    "bytes": 658,
+    "lines": 32,
+    "sha256": "31a71fca3d3cad078f87d3ea9f1b0f541f2b4bd3fb28857a6e7d8988d930849f"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/TeacherRequest.java",
+    "bytes": 1507,
+    "lines": 49,
+    "sha256": "887eaabbfe55f1fd40a2f7a3ec230b087cc8d6701382fbf1e0b6a0b839922df2"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/TeacherResponse.java",
+    "bytes": 481,
+    "lines": 26,
+    "sha256": "2ce72d4e688aafb4967dd5f4a06ee2e444fdbd4dfe4894d2b126dbbe40f09a6e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/UserCreateRequest.java",
+    "bytes": 665,
+    "lines": 28,
+    "sha256": "b650a4af83646f236708036f4dd7520eb2063be24d7487f21c8e13f229251bf8"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/UserResponse.java",
+    "bytes": 545,
+    "lines": 24,
+    "sha256": "4f09f820153ad8fd4744539170165d08297d6dba1f4e0dc787bc8b14c7c0bd10"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/UserStatusRequest.java",
+    "bytes": 367,
+    "lines": 20,
+    "sha256": "efc2b14034add28d8fcdbf6852fdb434f16cf71f7a183bed2023c35fff39ba85"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/dto/UserUpdateRequest.java",
+    "bytes": 598,
+    "lines": 26,
+    "sha256": "e27a6672f51175d561b0b03d7d049034068b8b7b2b61510d047fd164a281da42"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/AcademicYear.java",
+    "bytes": 1061,
+    "lines": 49,
+    "sha256": "4a9f0b05389aeea0a8750a03e879c70f78507740a7817139cb8f4f01cf338b1c"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/Activities.java",
+    "bytes": 684,
+    "lines": 33,
+    "sha256": "c891c36701459cd0329457fb870e7c986fb5c60a20ee7f2ae56c5b8b2beafb59"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/Announcement.java",
+    "bytes": 1231,
+    "lines": 59,
+    "sha256": "1681e9de7b604eb4a6c9dfd5adeed9d864b6ceb36cee6c551c8eb2d657d32561"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/AuditLog.java",
+    "bytes": 1071,
+    "lines": 50,
+    "sha256": "f1887a1c83b91fc73fdad36597efd384af9ecbfd3c0de965e8cadbff5c48e818"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/ClassSection.java",
+    "bytes": 1589,
+    "lines": 70,
+    "sha256": "7552d6512c2615d1422383a97dcf3335f76a733b513d134881fd484d04365eb6"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/ClassSubject.java",
+    "bytes": 1299,
+    "lines": 54,
+    "sha256": "174866e6599589855e6692903ae6537b7ad5ad50fe89bc3a67bb116cba7bc7a1"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/Documents.java",
+    "bytes": 1301,
+    "lines": 53,
+    "sha256": "ab431e0757d71f4a22d8f306853dfa12335a2ff86bb17e667229c6e0341ae4fa"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/Exam.java",
+    "bytes": 952,
+    "lines": 41,
+    "sha256": "c212b9afce76a0264574f378bfc2d9a599a6c708509adc2503015c2902b7310f"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/FeePayment.java",
+    "bytes": 1032,
+    "lines": 43,
+    "sha256": "b4621a67b94e1c8184e4edd4c3bb0bf5dadfe62c95b0e0f3ab820b261838b9be"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/Notification.java",
+    "bytes": 1093,
+    "lines": 49,
+    "sha256": "114254afe7f1ba6f3890e832159d8b97e4b69320ca0825ec68731a93de7db048"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/ParentsGuardians.java",
+    "bytes": 876,
+    "lines": 43,
+    "sha256": "b7dbb861eacffb8d87a58fd44067c148915446445f59dbc061a3792c9f3c9083"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/SchoolInformation.java",
+    "bytes": 1474,
+    "lines": 73,
+    "sha256": "05dbc22bef0d9c095b9d9f4d98a2039894a10ea6cec6181e205e135cd6978e77"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/Standard.java",
+    "bytes": 991,
+    "lines": 48,
+    "sha256": "8bd863936126449ffd97430411e28dd29657cf8ae65563bbe78e85ae9e452960"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/Student.java",
+    "bytes": 1285,
+    "lines": 57,
+    "sha256": "c740a6696acd1214f60da247637bb0c5fda41cbc1c258b43489ab78adb3fbbfe"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/StudentAchievement.java",
+    "bytes": 1369,
+    "lines": 62,
+    "sha256": "aeee0378166c63c4892f96d9d9c61562e75c5684def9e47fc95ff213a60a6bee"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/StudentActivitiesParticipation.java",
+    "bytes": 1019,
+    "lines": 45,
+    "sha256": "6db0e3ee2a45badbeb6d8e00ae9576230967c269e88b99ac01e5180ccc12afa4"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/StudentAddress.java",
+    "bytes": 805,
+    "lines": 38,
+    "sha256": "0ea841404c58a6dca1e379445ac4d1925021543ff26a3cb7d4e6f918b765c692"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/StudentAdmission.java",
+    "bytes": 1382,
+    "lines": 61,
+    "sha256": "67c66fb59e2cd0b1dc486d04b9a94ff58fa54a2e1d5552d4d2ced483f7304684"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/StudentAttendance.java",
+    "bytes": 904,
+    "lines": 40,
+    "sha256": "9ed7c3a41ca3c09002bcb78e720fccc1c1b00c360d8f86f9948a55aa9ff1916f"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/StudentDisciplinaryRecord.java",
+    "bytes": 1196,
+    "lines": 55,
+    "sha256": "d48f318c40e0c48b09a3d82b6197f6eb11f748a4974a11fa873779817e495df9"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/StudentFees.java",
+    "bytes": 1054,
+    "lines": 46,
+    "sha256": "3ac4b4e9c2cbc7024b0462f749122f795ac40e758199292e20f4400a4382fcd9"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/StudentMarks.java",
+    "bytes": 1113,
+    "lines": 45,
+    "sha256": "d389ccd6e70b0e04daee8601e5aec16df4de5117dedded7e4f377e9f3e6f9b08"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/StudentPerformanceSummary.java",
+    "bytes": 1103,
+    "lines": 50,
+    "sha256": "f905f9e14a996e0e1477030a381648115fdaf4c2a07894f9590cb1c542eaf85b"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/StudentPromotionHistory.java",
+    "bytes": 1894,
+    "lines": 65,
+    "sha256": "af07c2145295a838376fb6a0befa28caf2de95e3f988dc723fa4a0ab098a7a4b"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/Subject.java",
+    "bytes": 658,
+    "lines": 31,
+    "sha256": "dfacb88cf34ae2ddacd7739f2619830eef8eb87d9426ae61387359329786abb8"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/Teacher.java",
+    "bytes": 921,
+    "lines": 45,
+    "sha256": "b4d61dbff9e120c90cee6d99cf76b1fee9950b2dc9f61e94eb3528eba037216e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/TeacherClassSubjectAssignment.java",
+    "bytes": 1355,
+    "lines": 55,
+    "sha256": "fedf1284411408bf960e10bb293afcd6ce971c9b7188e4145721d3da41e08b31"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/entity/User.java",
+    "bytes": 2081,
+    "lines": 104,
+    "sha256": "a9f71c599f02e64b13c1b703000fca189aa7d022264a5a7e475e868812dcd252"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/enums/DocumentType.java",
+    "bytes": 287,
+    "lines": 14,
+    "sha256": "6cec82fab57abb0bfbaa3c07761452c5f2efd0abf0e45770ae9b82a7a02f2c30"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/enums/RoleName.java",
+    "bytes": 104,
+    "lines": 9,
+    "sha256": "af79f01417c2791b446881aa7ebef80ee2f8f1e112a37cc2e91a6b560478b511"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/exception/ApiErrorResponse.java",
+    "bytes": 327,
+    "lines": 20,
+    "sha256": "a91a9d5f9fdcfe23b5418078b27d1763ac864a6f148b1bc35bc9857a97fe0733"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/exception/GlobalExceptionHandler.java",
+    "bytes": 4172,
+    "lines": 119,
+    "sha256": "6eea7f8135bc6949c6dca593b602c2ed7691b322b3335c71189a9a7c5b282de6"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/AcademicYearRepo.java",
+    "bytes": 560,
+    "lines": 23,
+    "sha256": "8d0da3ea7ad2341ea142dcbffb91edf895f85304a11cf274319a5edefb55ec28"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/ActivitiesRepo.java",
+    "bytes": 519,
+    "lines": 19,
+    "sha256": "8fb7e64cf0b0a9acd81137f6bea7d3676d7aecdd9b8c8fa9f38ffa221683c359"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/AnnouncementRepo.java",
+    "bytes": 569,
+    "lines": 20,
+    "sha256": "76c5232428a6407b4f4d78f20f0df35402a73224835965c490e1b80577a63528"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/AuditLogRepo.java",
+    "bytes": 557,
+    "lines": 21,
+    "sha256": "9fee1807e542a536283030074f9b53e06c60092e7609e9c8d9e8a9eeed793fa7"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/ClassSectionRepo.java",
+    "bytes": 2468,
+    "lines": 84,
+    "sha256": "98375ca64fa58ee0ccecfe9bd7aa06f7a22b8e6674d563c9bc62bf0c70618e3d"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/ClassSubjectRepo.java",
+    "bytes": 815,
+    "lines": 31,
+    "sha256": "25c38e6fa5e3d60b53c1233def316cc1950402a9b0346a032469b90f233888e4"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/DocumentRepo.java",
+    "bytes": 1371,
+    "lines": 37,
+    "sha256": "905b857f8738a1ef724a88c9345b1319b779a235c3d376e090bc6d4a7bb29dfa"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/ExamRepo.java",
+    "bytes": 700,
+    "lines": 28,
+    "sha256": "9d58465783d00a0669a5b0a0aa0a8e6aeca6c4ae39b415fca9bcddf0ab683ad7"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/FeePaymentRepo.java",
+    "bytes": 697,
+    "lines": 24,
+    "sha256": "112f2c43fa0ef17f081af8679ae043b48d825bc979bcc03ed9b6dd6522557c5b"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/NotificationRepo.java",
+    "bytes": 519,
+    "lines": 17,
+    "sha256": "6562af7a9e82e09d086ed17cfed0a96d83d8792034eb4aba596ea1c99ac6274d"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/ParentsGuardiansRepo.java",
+    "bytes": 444,
+    "lines": 16,
+    "sha256": "61c7956c6a649e0dce644b1401a7299275103c1720d74b71976b658ed86718b4"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/SchoolInformationRepo.java",
+    "bytes": 316,
+    "lines": 12,
+    "sha256": "478545f84da8dade7fa22398f3a573ca8b90a892fe8663c0579635d59505a631"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/StandardRepo.java",
+    "bytes": 448,
+    "lines": 17,
+    "sha256": "43ec96adb9662df7f879ab43fa50c4848f467ad669255f1be0a76c230e8d646c"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/StudentAchievementRepo.java",
+    "bytes": 713,
+    "lines": 22,
+    "sha256": "2ded23c75a8e31302d442a3daf44276a04c517a4874f6a54abe6573b67bad07b"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/StudentActivitiesParticipationRepo.java",
+    "bytes": 764,
+    "lines": 19,
+    "sha256": "a3fb7113e8803e8242db07138337453bef5111f6ecd143ea6a246aed259f5bfb"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/StudentAddressRepo.java",
+    "bytes": 448,
+    "lines": 18,
+    "sha256": "a06bcee5cb715c610b0f607af94465a992be652f002be02ede2db7dd7ecd0ae1"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/StudentAdmissionRepo.java",
+    "bytes": 766,
+    "lines": 26,
+    "sha256": "62318bec963d40dc1290923413b0e719baf44bf39e2035f0cb84f1c33a0f40b7"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/StudentAttendanceRepo.java",
+    "bytes": 636,
+    "lines": 19,
+    "sha256": "f179301ebbae49287fe526be7811ee3172a75721a71a19e4bca73f7aadd9018a"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/StudentDisciplinaryRecordRepo.java",
+    "bytes": 684,
+    "lines": 20,
+    "sha256": "a69359c2280d18e11e1f24330d8990a0c2828c77e08d47cb63c24135e4e13440"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/StudentFeesRepo.java",
+    "bytes": 843,
+    "lines": 32,
+    "sha256": "acffbf1c750199075a7eb702624c2003f31ae6da20c7dbe82896c35623feac70"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/StudentMarksRepo.java",
+    "bytes": 754,
+    "lines": 25,
+    "sha256": "6101aa21c4eed452fa78470ae8a6939985374335c7d52163ee0c99492dfbc9b5"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/StudentPerformanceSummaryRepo.java",
+    "bytes": 697,
+    "lines": 22,
+    "sha256": "6510374301a5e8994f9eba14145a724cb34591a4d25671cfc7ba559ea3cd71d8"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/StudentPromotionHistoryRepo.java",
+    "bytes": 663,
+    "lines": 21,
+    "sha256": "5d88269b1e9cd8cb9010ba8e736eb5b1dec5d7d3410b709ad820d94e0c62971c"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/StudentRepo.java",
+    "bytes": 656,
+    "lines": 24,
+    "sha256": "4cf76a4a37374f13bfc3c67e7fac7bd18385f831305d8902b20403e20953827a"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/SubjectRepo.java",
+    "bytes": 772,
+    "lines": 32,
+    "sha256": "4e5d1d3152d1c93cf24f1bd742217e15b8025cc37efaf29e501dcda4b5574344"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/TeacherClassSubjectAssignmentRepo.java",
+    "bytes": 1173,
+    "lines": 43,
+    "sha256": "9840907dc0b25dabf4f9c0b07e054fa19d66d4b96e0939073adec16337bcef12"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/TeacherRepo.java",
+    "bytes": 638,
+    "lines": 26,
+    "sha256": "e5fe4a530a449ff23ea2309774513f03d311894fae8bb783dfb004b6ea7b34c9"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/repository/UserRepo.java",
+    "bytes": 514,
+    "lines": 20,
+    "sha256": "133179bd052a2b4d60414cbb24c3d31f45e082f7dddb4de8664086574e7d5caf"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/SchoolErpBackendApplication.java",
+    "bytes": 341,
+    "lines": 14,
+    "sha256": "e0bfdcd75f1f55cba68e7b1ac1b4846b324d6b27943b3245a926f452a2a618a3"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/security/JwtAuthenticationFilter.java",
+    "bytes": 3568,
+    "lines": 108,
+    "sha256": "ce8a9f7f2f5d6c3300c094629756442a3e6983fd038806c860862ce98efd8952"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/security/JWTService.java",
+    "bytes": 1673,
+    "lines": 61,
+    "sha256": "8f9fe808bf128c952d9c3a6248b2d276e3d3fc7131bb374ea62365409e454ddb"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/AcademicYearService.java",
+    "bytes": 630,
+    "lines": 28,
+    "sha256": "96b8ebf843f4f497c3a90c30956651853bfc985709da0046cf1b2690427be3af"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/ActivitiesService.java",
+    "bytes": 715,
+    "lines": 27,
+    "sha256": "4ab4cad998a57d742b5a50fbf653cddfdab7f2b2e742421a3c590863196cb8b0"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/AnnouncementService.java",
+    "bytes": 820,
+    "lines": 27,
+    "sha256": "d5e7a6095b9e8f6a962ebbe4deb5f9cc58c154e92cde7adc0b21921f5f09b722"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/AuditLogService.java",
+    "bytes": 716,
+    "lines": 29,
+    "sha256": "4f19edba672057a2306a34adaca59e0e475b602ba917f9c07af10caa3ae4b893"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/AuthService.java",
+    "bytes": 203,
+    "lines": 9,
+    "sha256": "4948e1d31c3c30cd1d21153f37769e1baaced3920511d8c1f624cfcfffbc5dca"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/ClassSectionService.java",
+    "bytes": 929,
+    "lines": 38,
+    "sha256": "795a5a1a926c4a3604c9d22cd5bc7d81c8297b60aa1b5023b954c8fca2a0ae9e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/ClassSubjectService.java",
+    "bytes": 896,
+    "lines": 35,
+    "sha256": "7880b55092e8f2198903c321b4a7bac023ffaf0e8c75fe980ea2ba02887496c7"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/DocumentService.java",
+    "bytes": 829,
+    "lines": 29,
+    "sha256": "466addbf4513e2c708074ba55e83ca37d5758a4d4488ed9744c76c3d689d7aea"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/ExamService.java",
+    "bytes": 678,
+    "lines": 30,
+    "sha256": "90365ab5a4c14f6737b9a7cae2a559a9c3bb7d37bfb5170726e81842f3996bed"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/FeePaymentService.java",
+    "bytes": 808,
+    "lines": 29,
+    "sha256": "db20c73bb1797d7b7c95e2f3cd50de6f37c00006bb446baaca68d6711dd466d0"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/NotificationService.java",
+    "bytes": 716,
+    "lines": 26,
+    "sha256": "bfc8f06c5a0b3a0f8314d08b987d78b1c399a65ee431286ada0adc3efa4f14b5"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/ParentsGuardiansService.java",
+    "bytes": 728,
+    "lines": 30,
+    "sha256": "56eddd2cc6ba00c1d50399116922d097ff0bf19d47a01fb5349c9de5ecf774b1"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/SchoolInformationService.java",
+    "bytes": 592,
+    "lines": 24,
+    "sha256": "2d3ecf2868de139f243e1000e599dc12327c3071a0be80a677a8e7ed66140cdb"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/StandardService.java",
+    "bytes": 521,
+    "lines": 26,
+    "sha256": "cca19b9cfa30512a5e6de7fb375b7fdda054d9a824d2e7696f2c020e43eed63e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/StudentAchievementService.java",
+    "bytes": 1105,
+    "lines": 40,
+    "sha256": "d4142d5a8d3c6d7096b0b2e8f99a5f8429eecbf2d5c016a8d407b9b450366a41"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/StudentActivitiesParticipationService.java",
+    "bytes": 1014,
+    "lines": 25,
+    "sha256": "a2660bd098a23721df984caa90557871e3abc1f847de20b586b41030d07cc87a"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/StudentAddressService.java",
+    "bytes": 583,
+    "lines": 22,
+    "sha256": "d7982870ab7c81255079653d3ed93d54813f936e169d1dc4d149be8d9ed8ca65"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/StudentAdmissionService.java",
+    "bytes": 1092,
+    "lines": 44,
+    "sha256": "a48b8b71ca3aac1e5ff4ac2e090998796da1746e482fcc1ac3d927b2de1c7bd0"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/StudentAttendanceService.java",
+    "bytes": 841,
+    "lines": 34,
+    "sha256": "d7b0ec8ca4cd157b260d8587cda5e11dc1cb2ad3c737a261592ec4f60e1a142f"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/StudentDisciplinaryRecordService.java",
+    "bytes": 999,
+    "lines": 28,
+    "sha256": "796a71a022c31ba6484fd344a953721fa8cf55a839568cb81124598ba7090120"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/StudentFeesService.java",
+    "bytes": 908,
+    "lines": 35,
+    "sha256": "3e057fd5cd5ee98c7ab38e762c73f72de6200a13916857a27adee66cae7a854e"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/StudentMarksService.java",
+    "bytes": 862,
+    "lines": 30,
+    "sha256": "f03de83a447157ac9673518b27ce3608b0ca09b015bde448b63a1a760f41a7ea"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/StudentPerformanceSummaryService.java",
+    "bytes": 889,
+    "lines": 28,
+    "sha256": "9a19323ea7508373ee337310e888de6685edab2ce06babf1767b170a5b380e68"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/StudentPromotionHistoryService.java",
+    "bytes": 968,
+    "lines": 27,
+    "sha256": "38d2ab064dc195f76a336fc85dbe8b3c3ce79af410d3ed2bf11862936cfbbf41"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/StudentService.java",
+    "bytes": 661,
+    "lines": 27,
+    "sha256": "86513a6e39ab45b3d4739e0a3b8f97ba2d3e4b8aa1f5e315cf0cfe5acf25e7a3"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/SubjectService.java",
+    "bytes": 454,
+    "lines": 21,
+    "sha256": "495f2df8d72501781f0e66aa118bbb6f8681ea25e777f301fa70e7e4244c51a6"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/TeacherClassSubjectAssignmentService.java",
+    "bytes": 1226,
+    "lines": 45,
+    "sha256": "a1bf7bca44eaa0ff8d83ab22a03ef5bac614dffc531bd5fb804f4bb92de21085"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/TeacherService.java",
+    "bytes": 506,
+    "lines": 21,
+    "sha256": "820399aecf3dcd0b851bda8f00657b4207cc2cf59e96d1c645d6a6bf95f994aa"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/service/UserService.java",
+    "bytes": 842,
+    "lines": 39,
+    "sha256": "25e285290cfc265760aa4f8c695798c5056b14b1db2feb87cb1f349202db3d32"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/AcademicYearServiceImpl.java",
+    "bytes": 6176,
+    "lines": 213,
+    "sha256": "70f1cc6b33b1dc10f74a66b3e0f467897741dba811a5b0b2b796e999fc0622d1"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/ActivitiesServiceImpl.java",
+    "bytes": 4626,
+    "lines": 153,
+    "sha256": "dab87a0ce402b3e25d02dec95d5c6be37c91b85ad4c0e89639dcf83ee3a3dee1"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/AnnouncementServiceImpl.java",
+    "bytes": 7099,
+    "lines": 229,
+    "sha256": "ecc0ad71a95415d2ac7e0b8aff40dc3cb161496557bcc3fabc5dd1caa25eab72"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/AuditLogServiceImpl.java",
+    "bytes": 4199,
+    "lines": 129,
+    "sha256": "f9d0a2822c23a9eaf5caf8d32e6854c1114e47424356c90e3fb60b02457edf92"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/AuthServiceImpl.java",
+    "bytes": 1745,
+    "lines": 55,
+    "sha256": "e2ff595ed439c714d6707a40b20dacbdb7cfe8299ae930d2a427756b8015d393"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/ClassSectionServiceImpl.java",
+    "bytes": 7781,
+    "lines": 246,
+    "sha256": "4331cf439341837bf6a08cc8c966a569fd6c7c4766b8cd18e5e5b78c3030fbaa"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/ClassSubjectServiceImpl.java",
+    "bytes": 10349,
+    "lines": 316,
+    "sha256": "e1298acaa24c04e38995439c9bf8c564c7d6b1e4901f54527ed4e3249df67d4b"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/DocumentServiceImpl.java",
+    "bytes": 8147,
+    "lines": 258,
+    "sha256": "b9acf7ec8e5eac4980ed2c08ef26b5a57be35137bf36d14c72a97f7ce44a2b57"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/ExamServiceImpl.java",
+    "bytes": 8716,
+    "lines": 283,
+    "sha256": "b5d7904ee38a44cd147e008a37ec874b02229c20c33dc15e78b726c7db790863"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/FeePaymentServiceImpl.java",
+    "bytes": 12880,
+    "lines": 416,
+    "sha256": "91ba990665d92dfa28a30f200f7c17b3077851fda758fe65ac2e735f2abe2c74"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/NotificationServiceImpl.java",
+    "bytes": 4782,
+    "lines": 149,
+    "sha256": "f5134308d46f78dc677e98537cc51e8dde5b874446f6a0814afb5d14c9930929"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/ParentsGuardiansServiceImpl.java",
+    "bytes": 6218,
+    "lines": 213,
+    "sha256": "edea829785a762286a095f0d6002924c9056ba3342dab321371c177be067b6f3"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/SchoolInformationServiceImpl.java",
+    "bytes": 4213,
+    "lines": 132,
+    "sha256": "d0638106fdab873d56a63259d0ae983dd5306bda494c08f3d935a4f9136c6b39"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/StandardServiceImpl.java",
+    "bytes": 4045,
+    "lines": 146,
+    "sha256": "e8827b04ab6c8fc8c37b1b48e573085143b0f9bebc49225b82d891c12de05173"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/StudentAchievementServiceImpl.java",
+    "bytes": 8199,
+    "lines": 250,
+    "sha256": "242ef2443417be645337b0310c3c3fc1db68ddd9c5df0e937da050cef9675507"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/StudentActivitiesParticipationServiceImpl.java",
+    "bytes": 8969,
+    "lines": 249,
+    "sha256": "27738c67f4adbaef9c12b0b43d8bb0c4eefe20521e4b19db1637046a21345a45"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/StudentAddressServiceImpl.java",
+    "bytes": 6119,
+    "lines": 183,
+    "sha256": "13081eeb0250cf6232cb92b0b178734f93915cd08540c07f3f688ccaeb6334ec"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/StudentAdmissionServiceImpl.java",
+    "bytes": 12322,
+    "lines": 395,
+    "sha256": "2f811ad87fd57510f24564516b95468aafab0235d1d04468eb785ec4d1372195"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/StudentAttendanceServiceImpl.java",
+    "bytes": 7260,
+    "lines": 219,
+    "sha256": "2bbbacdab39c74a325d5a74f4c9c193dc48e6a4b1814c977cdef2997e463c9aa"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/StudentDisciplinaryRecordServiceImpl.java",
+    "bytes": 7927,
+    "lines": 226,
+    "sha256": "d3a9a009dbd06c06da91d6b1d7c2820f93767f15a0e67701069a8d013c21bec1"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/StudentFeesServiceImpl.java",
+    "bytes": 9246,
+    "lines": 254,
+    "sha256": "2f3e58b2904a2fbc7e15340f425a32e87f4696e030945c04aa175f1dd018d9c3"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/StudentMarksServiceImpl.java",
+    "bytes": 10843,
+    "lines": 312,
+    "sha256": "132e6c4de0c66d88d7806dffe768b4c0fb19edcddf184271552159a54dc7c7b0"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/StudentPerformanceSummaryServiceImpl.java",
+    "bytes": 10641,
+    "lines": 307,
+    "sha256": "d80991eda4ff4ef858f079d305086b146286985db18d41b0c943e4fce584f193"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/StudentPromotionHistoryServiceImpl.java",
+    "bytes": 13870,
+    "lines": 322,
+    "sha256": "6dd656e2f489ddecaf1a00f93e3fa200e38f0073b24cc24ae45915257e910394"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/StudentServiceImpl.java",
+    "bytes": 6877,
+    "lines": 217,
+    "sha256": "29555b8aae66e6bfbe1b80e976addf2fdda42ec21166b76a58672419b9748112"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/SubjectServiceImpl.java",
+    "bytes": 3965,
+    "lines": 136,
+    "sha256": "bfe2648cfe35c9c6fc39e277e944458d3854cfad8ae2d3599f478fbf025bbe95"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/TeacherClassSubjectAssignmentServiceImpl.java",
+    "bytes": 11157,
+    "lines": 281,
+    "sha256": "16e48781b8f5256f49d7e8ce21efefbc7ed1b7c88d50a5d5e4c6926c151ce3c4"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/TeacherServiceImpl.java",
+    "bytes": 8533,
+    "lines": 323,
+    "sha256": "394b2a9eb0ad68c9678ab811f841e1e175f1d7007afbc1ec8a2818937128be53"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/java/com/schooleERP/ServiceImpl/UserServiceImpl.java",
+    "bytes": 10878,
+    "lines": 399,
+    "sha256": "74a753f71da568d7c32b4305450c12314c351369efd3e49e01a4261416057900"
+  },
+  {
+    "repository": "backend",
+    "file": "src/main/resources/application.properties",
+    "bytes": 806,
+    "lines": 33,
+    "sha256": "dd567e3b245c88e66a60ff6b284773b172c4ecc2002f8f419d69ea4be34c0c7d"
+  },
+  {
+    "repository": "backend",
+    "file": "src/test/java/com/schooleERP/SchoolErpBackendApplicationTests.java",
+    "bytes": 216,
+    "lines": 14,
+    "sha256": "5213e2f39d2dd7adc128d27b443138f70a908d6f75e95e17f5b1784a7e812198"
+  }
+]

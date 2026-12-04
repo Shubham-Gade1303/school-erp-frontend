@@ -68,72 +68,87 @@ function App() {
       <Route path="/login" element={<LoginScreen />} />
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardExamsProvider />}>
-        <Route path="/admin" element={<RoleRoute role="ADMIN" />}>
-          <Route element={<AppLayout />}>
-            <Route path="dashboard" element={<DashboardRoute />} />
-            <Route path="admission" element={<AdmissionPage />} />
-            <Route path="academic-years" element={<AcademicYearsPage />} />
-            <Route path="students" element={<StudentsPage />} />
-            <Route path="student-records" element={<StudentRecordsManagementPage />} />
-            <Route path="teachers" element={<TeachersPage />} />
-            <Route path="subjects" element={<SubjectsPage />} />
-            <Route path="attendance" element={<AttendancePage />} />
-            <Route path="exams" element={<ExamsPage />} />
-            <Route path="results" element={<ExaminationResultsPage />} />
-            <Route path="fees" element={<FeaturePage title="Fees" />} />
-            <Route path="users" element={<FeaturePage title="Users" />} />
-            <Route path="roles" element={<FeaturePage title="Roles" />} />
-            <Route path="reports" element={<FeaturePage title="Reports" />} />
-            <Route path="settings" element={<FeaturePage title="Settings" />} />
+          <Route path="/admin" element={<RoleRoute role="ADMIN" />}>
+            <Route element={<AppLayout />}>
+              <Route path="dashboard" element={<DashboardRoute />} />
+              <Route path="admission" element={<AdmissionPage />} />
+              <Route path="academic-years" element={<AcademicYearsPage />} />
+              <Route path="students" element={<StudentsPage />} />
+              <Route
+                path="student-records"
+                element={<StudentRecordsManagementPage />}
+              />
+              <Route path="teachers" element={<TeachersPage />} />
+              <Route path="subjects" element={<SubjectsPage />} />
+              <Route path="attendance" element={<AttendancePage />} />
+              <Route path="exams" element={<ExamsPage />} />
+              <Route path="results" element={<ExaminationResultsPage />} />
+              <Route path="fees" element={<FeaturePage title="Fees" />} />
+              <Route path="users" element={<FeaturePage title="Users" />} />
+              <Route path="roles" element={<FeaturePage title="Roles" />} />
+              <Route path="reports" element={<FeaturePage title="Reports" />} />
+              <Route
+                path="settings"
+                element={<FeaturePage title="Settings" />}
+              />
+            </Route>
           </Route>
-        </Route>
-        <Route path="/principal" element={<RoleRoute role="PRINCIPAL" />}>
-          <Route element={<AppLayout />}>
-            <Route path="dashboard" element={<DashboardRoute />} />
-            <Route path="students" element={<StudentsPage />} />
-            <Route path="student-records" element={<StudentRecordsManagementPage />} />
-            <Route path="teachers" element={<FeaturePage title="Teachers" />} />
-            <Route path="subjects" element={<SubjectsPage />} />
-            <Route path="attendance" element={<AttendancePage />} />
-            <Route path="exams" element={<ExamsPage />} />
-            <Route path="results" element={<ExaminationResultsPage />} />
-            <Route path="reports" element={<FeaturePage title="Reports" />} />
-            <Route path="settings" element={<FeaturePage title="Settings" />} />
+          <Route path="/principal" element={<RoleRoute role="PRINCIPAL" />}>
+            <Route element={<AppLayout />}>
+              <Route path="dashboard" element={<DashboardRoute />} />
+              <Route path="students" element={<StudentsPage />} />
+              <Route
+                path="student-records"
+                element={<StudentRecordsManagementPage />}
+              />
+              <Route
+                path="teachers"
+                element={<FeaturePage title="Teachers" />}
+              />
+              <Route path="subjects" element={<SubjectsPage />} />
+              <Route path="attendance" element={<AttendancePage />} />
+              <Route path="exams" element={<ExamsPage />} />
+              <Route path="results" element={<ExaminationResultsPage />} />
+              <Route path="reports" element={<FeaturePage title="Reports" />} />
+              <Route
+                path="settings"
+                element={<FeaturePage title="Settings" />}
+              />
+            </Route>
           </Route>
-        </Route>
-        <Route path="/teacher" element={<RoleRoute role="TEACHER" />}>
-          <Route element={<AppLayout />}>
-            <Route path="dashboard" element={<DashboardRoute />} />
-            <Route path="subjects" element={<SubjectsPage />} />
-            <Route
-              path="classes"
-              element={<TeacherFeatureRoute title="My Classes" />}
-            />
-            <Route path="students" element={<StudentsPage />} />
-            <Route path="student-records" element={<StudentRecordsManagementPage />} />
-            <Route path="attendance" element={<AttendancePage />} />
-            <Route
-              path="assignments"
-              element={<TeacherFeatureRoute title="Assignments" />}
-            />
-            <Route
-              path="exams"
-              element={<ExamsPage />}
-            />
-            <Route path="results" element={<ExaminationResultsPage />} />
-            <Route
-              path="calendar"
-              element={<TeacherFeatureRoute title="Calendar" />}
-            />
-            <Route
-              path="messages"
-              element={<TeacherFeatureRoute title="Messages" />}
-            />
-            <Route
-              path="profile"
-              element={<TeacherFeatureRoute title="Profile" />}
-            />
-          </Route>
+          <Route path="/teacher" element={<RoleRoute role="TEACHER" />}>
+            <Route element={<AppLayout />}>
+              <Route path="dashboard" element={<DashboardRoute />} />
+              <Route path="subjects" element={<SubjectsPage />} />
+              <Route
+                path="classes"
+                element={<TeacherFeatureRoute title="My Classes" />}
+              />
+              <Route path="students" element={<StudentsPage />} />
+              <Route
+                path="student-records"
+                element={<StudentRecordsManagementPage />}
+              />
+              <Route path="attendance" element={<AttendancePage />} />
+              <Route
+                path="assignments"
+                element={<TeacherFeatureRoute title="Assignments" />}
+              />
+              <Route path="exams" element={<ExamsPage />} />
+              <Route path="results" element={<ExaminationResultsPage />} />
+              <Route
+                path="calendar"
+                element={<TeacherFeatureRoute title="Calendar" />}
+              />
+              <Route
+                path="messages"
+                element={<TeacherFeatureRoute title="Messages" />}
+              />
+              <Route
+                path="profile"
+                element={<TeacherFeatureRoute title="Profile" />}
+              />
+            </Route>
           </Route>
         </Route>
       </Route>
@@ -149,7 +164,11 @@ function TeacherFeatureRoute({ title }: { title: string }) {
 function DashboardRoute() {
   const { user } = useAuth();
   if (!user) return null;
-  return user.role === "TEACHER" ? <LegacyDashboardScreen /> : <LiveDashboardScreen />;
+  return user.role === "TEACHER" ? (
+    <LegacyDashboardScreen />
+  ) : (
+    <LiveDashboardScreen />
+  );
 }
 
 function FeaturePage({ title }: { title: string }) {

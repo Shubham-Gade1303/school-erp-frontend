@@ -1,0 +1,46 @@
+[
+  {
+    "probe": "Valid date in Asia/Kolkata",
+    "file": "src/components/layout/AppLayout.tsx",
+    "input": "2026-12-03",
+    "expected": true,
+    "actual": false,
+    "outcome": "BUG_REPRODUCED"
+  },
+  {
+    "probe": "Valid date in Asia/Kolkata",
+    "file": "src/components/dashboard/DashboardScreen.tsx",
+    "input": "2026-12-03",
+    "expected": true,
+    "actual": false,
+    "outcome": "BUG_REPRODUCED"
+  },
+  {
+    "probe": "Restore session without any token",
+    "expected": null,
+    "actual": {
+      "username": "audit-user",
+      "role": "ADMIN"
+    },
+    "outcome": "BUG_REPRODUCED"
+  },
+  {
+    "probe": "Student A request completes after selected student B",
+    "expectedStudentId": 2,
+    "actualStudentId": 1,
+    "outcome": "BUG_REPRODUCED"
+  },
+  {
+    "probe": "Teacher edit without password",
+    "expected": "Profile update accepted without changing password",
+    "actualPasswordProperty": false,
+    "backendConstraint": "TeacherRequest.password has @NotBlank; controller uses @Valid",
+    "outcome": "CONTRACT_MISMATCH_REPRODUCED"
+  },
+  {
+    "probe": "Local frontend HTTP smoke",
+    "url": "http://127.0.0.1:5173/login",
+    "status": 200,
+    "outcome": "PASS"
+  }
+]

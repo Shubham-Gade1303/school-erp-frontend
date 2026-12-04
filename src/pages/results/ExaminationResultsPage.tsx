@@ -172,7 +172,11 @@ export function ExaminationResultsPage() {
     const requestedSections = sectionId === "all" ? sections : sections.filter((section) => String(section.id) === sectionId);
     Promise.allSettled([
       getStudentMarksByExam(Number(examId)),
-      ...requestedSections.map((section) => getStudentsByClassSection(section.id)),
+      ...requestedSections.map((section) =>
+        getStudentsByClassSection(section.id, {
+          params: { status: "ACTIVE" },
+        }),
+      ),
     ]).then((results) => {
       if (!active || currentRequestId !== requestId.current) return;
       const marksResult = results[0];
@@ -258,7 +262,11 @@ export function ExaminationResultsPage() {
     try {
       const [marksResponse, ...studentResponses] = await Promise.all([
         getStudentMarksByExam(selectedExamId),
-        ...requestedSections.map((section) => getStudentsByClassSection(section.id)),
+        ...requestedSections.map((section) =>
+          getStudentsByClassSection(section.id, {
+            params: { status: "ACTIVE" },
+          }),
+        ),
       ]);
       if (currentRequestId !== requestId.current) return;
       const students = studentResponses.flatMap((response) => response.data).filter((student, index, all) => all.findIndex((item) => item.id === student.id) === index);

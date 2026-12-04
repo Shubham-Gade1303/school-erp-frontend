@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import axios from "axios";
 import {
   createDocument,
   createFeePayment,
@@ -19,7 +18,6 @@ import {
   updateStudentFee,
 } from "../../../services/admissionService";
 import {
-  checkAdmissionNumberExists,
   createStudent,
   updateStudent,
 } from "../../../services/studentService";
@@ -40,7 +38,6 @@ import { getErrorMessage, normalizeList } from "../utils/format";
 import { DOCUMENT_TYPES } from "../../../types/admission";
 
 export type StudentFormValues = {
-  admissionNumber: string;
   firstName: string;
   middleName: string;
   lastName: string;
@@ -63,7 +60,7 @@ export type AdmissionWorkflow = {
 };
 
 export type AdmissionSuccess = {
-  identifier: string;
+  admissionNumber: string;
 };
 
 const initialWorkflow = (): AdmissionWorkflow => ({
@@ -89,7 +86,6 @@ const emptyAddress = (studentId: number): AddressRecord => ({
 });
 
 const emptyStudentForm = (): StudentFormValues => ({
-  admissionNumber: "",
   firstName: "",
   middleName: "",
   lastName: "",
@@ -111,26 +107,6 @@ function getTodayDate() {
     today.getTime() - today.getTimezoneOffset() * 60_000,
   );
   return localDate.toISOString().slice(0, 10);
-}
-
-function getAdmissionNumberError(error: unknown) {
-  if (!axios.isAxiosError(error)) return undefined;
-
-  const data: unknown = error.response?.data;
-  let message = "";
-  if (typeof data === "string") {
-    message = data;
-  } else if (data && typeof data === "object" && "message" in data) {
-    const responseMessage = data.message;
-    if (typeof responseMessage === "string") message = responseMessage;
-  }
-
-  if (error.response?.status === 409 && /admission number/i.test(message)) {
-    return "Admission number already exists";
-  }
-
-  const match = message.match(/^\s*admissionNumber\s*:\s*(.+?)\s*$/i);
-  return match?.[1];
 }
 
 export function useAdmissionWorkflow() {
@@ -161,18 +137,6 @@ export function useAdmissionWorkflow() {
   const sectionsRequestId = useRef(0);
   const paymentsRequestId = useRef(0);
   const savingRef = useRef(false);
-  const admissionNumberCheckTimer = useRef<
-    ReturnType<typeof window.setTimeout> | undefined
-  >(undefined);
-  const admissionNumberCheckRequestId = useRef(0);
-
-  useEffect(
-    () => () => {
-      window.clearTimeout(admissionNumberCheckTimer.current);
-      admissionNumberCheckRequestId.current += 1;
-    },
-    [],
-  );
 
   useEffect(() => {
     let active = true;
@@ -343,10 +307,6 @@ export function useAdmissionWorkflow() {
 
   const updateStudentField = useCallback(
     (field: keyof StudentFormValues, value: string) => {
-      if (field === "admissionNumber") {
-        window.clearTimeout(admissionNumberCheckTimer.current);
-        admissionNumberCheckRequestId.current += 1;
-      }
       setStudentForm((current) => ({ ...current, [field]: value }));
       setStudentFieldErrors((current) => {
         if (!(field in current)) return current;
@@ -356,46 +316,6 @@ export function useAdmissionWorkflow() {
       });
     },
     [],
-  );
-
-  const checkAdmissionNumber = useCallback(
-    (value: string) => {
-      window.clearTimeout(admissionNumberCheckTimer.current);
-      const admissionNumber = value.trim();
-      if (
-        selectedStudent ||
-        !admissionNumber ||
-        admissionNumber.length > 30 ||
-        !/^[A-Za-z0-9/-]+$/.test(admissionNumber)
-      ) {
-        return;
-      }
-
-      const requestId = ++admissionNumberCheckRequestId.current;
-      admissionNumberCheckTimer.current = window.setTimeout(async () => {
-        try {
-          const response = await checkAdmissionNumberExists(
-            admissionNumber.toUpperCase(),
-          );
-          if (requestId !== admissionNumberCheckRequestId.current) return;
-          setStudentFieldErrors((current) => ({
-            ...current,
-            admissionNumber: response.data.exists
-              ? "Admission number already exists"
-              : current.admissionNumber === "Admission number already exists"
-                ? undefined
-                : current.admissionNumber,
-          }));
-        } catch (checkError) {
-          if (requestId === admissionNumberCheckRequestId.current) {
-            setError(
-              getErrorMessage(checkError, "Unable to check admission number."),
-            );
-          }
-        }
-      }, 400);
-    },
-    [selectedStudent],
   );
 
   const selectFee = useCallback(
@@ -433,15 +353,6 @@ export function useAdmissionWorkflow() {
 
   const saveStudent = () => {
     const nextErrors: Partial<Record<keyof StudentFormValues, string>> = {};
-    const admissionNumber = studentForm.admissionNumber.trim();
-    if (!admissionNumber) {
-      nextErrors.admissionNumber = "Admission number is required.";
-    } else if (admissionNumber.length > 30) {
-      nextErrors.admissionNumber = "Maximum 30 characters.";
-    } else if (!/^[A-Za-z0-9/-]+$/.test(admissionNumber)) {
-      nextErrors.admissionNumber =
-        "Only letters, numbers, - and / are allowed.";
-    }
     if (!studentForm.firstName.trim())
       nextErrors.firstName = "First name is required.";
     if (studentForm.firstName.length > 100)
@@ -489,22 +400,23 @@ export function useAdmissionWorkflow() {
     return runSave(
       async () => {
         const request: StudentRequest = {
-          admissionNumber: (selectedStudent?.admissionNumber ?? admissionNumber)
-            .trim()
-            .toUpperCase(),
           firstName: studentForm.firstName.trim(),
           middleName: studentForm.middleName.trim() || undefined,
           lastName: studentForm.lastName.trim(),
           dateOfBirth: studentForm.dateOfBirth,
-          gender: studentForm.gender,
+          gender: studentForm.gender.toUpperCase(),
           bloodGroup: studentForm.bloodGroup || undefined,
           classSectionId: Number(workflow.classSectionId),
-          active: true,
         };
         const response = workflow.studentId
           ? await updateStudent(Number(workflow.studentId), request)
           : await createStudent(request);
         const savedStudent = response.data;
+        if (!savedStudent.admissionNumber?.trim()) {
+          throw new Error(
+            "The server did not return an admission number for the saved student.",
+          );
+        }
         setSelectedStudent(savedStudent);
         setWorkflow((current) => ({
           ...current,
@@ -512,24 +424,14 @@ export function useAdmissionWorkflow() {
           address: current.address ?? emptyAddress(savedStudent.id),
         }));
         setStudentForm({
-          admissionNumber: savedStudent.admissionNumber,
           firstName: savedStudent.firstName,
           middleName: savedStudent.middleName ?? "",
           lastName: savedStudent.lastName,
           dateOfBirth: savedStudent.dateOfBirth,
-          gender: savedStudent.gender,
+          gender: studentForm.gender,
           bloodGroup: savedStudent.bloodGroup ?? "",
         });
         setStudentFieldErrors({});
-      },
-      (saveError) => {
-        const admissionNumberError = getAdmissionNumberError(saveError);
-        if (!admissionNumberError) return false;
-        setStudentFieldErrors((current) => ({
-          ...current,
-          admissionNumber: admissionNumberError,
-        }));
-        return true;
       },
     );
   };
@@ -679,6 +581,7 @@ export function useAdmissionWorkflow() {
     });
 
   async function submitAdmission() {
+    if (savingRef.current) return false;
     if (
       !workflow.studentId ||
       !workflow.academicYearId ||
@@ -698,6 +601,10 @@ export function useAdmissionWorkflow() {
       );
       return false;
     }
+    if (!selectedStudent?.admissionNumber?.trim()) {
+      setError("The saved student does not have an admission number.");
+      return false;
+    }
     const request: StudentAdmissionRequest = {
       studentId: Number(workflow.studentId),
       academicYearId: Number(workflow.academicYearId),
@@ -707,24 +614,18 @@ export function useAdmissionWorkflow() {
       admissionStatus: workflow.admissionStatus,
       remarks: workflow.remarks || undefined,
     };
+    savingRef.current = true;
     setSaving(true);
     setError("");
     try {
-      const response = await createStudentAdmission(request);
-      const payload: unknown = response.data;
-      let identifier = selectedStudent?.admissionNumber ?? workflow.studentId;
-      if (payload && typeof payload === "object") {
-        const result = payload as Record<string, unknown>;
-        const admissionNumber =
-          result.admissionNumber ?? result.admissionId ?? result.id;
-        if (admissionNumber != null) identifier = String(admissionNumber);
-      }
-      setSuccess({ identifier });
+      await createStudentAdmission(request);
+      setSuccess({ admissionNumber: selectedStudent.admissionNumber });
       return true;
     } catch (submitError) {
       setError(getErrorMessage(submitError, "Unable to submit the admission."));
       return false;
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   }
@@ -777,7 +678,6 @@ export function useAdmissionWorkflow() {
     changeStandard,
     selectSection,
     updateStudentField,
-    checkAdmissionNumber,
     saveStudent,
     selectFee,
     saveAddress,

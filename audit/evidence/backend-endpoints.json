@@ -1,0 +1,1746 @@
+[
+  {
+    "method": "POST",
+    "url": "/api/academic-years",
+    "file": "src/main/java/com/schooleERP/controller/AcademicYearController.java",
+    "line": 25,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<AcademicYearResponse> createAcademicYear( @Valid @RequestBody AcademicYearRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/academic-years",
+    "file": "src/main/java/com/schooleERP/controller/AcademicYearController.java",
+    "line": 38,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<AcademicYearResponse>> getAllAcademicYears("
+  },
+  {
+    "method": "GET",
+    "url": "/api/academic-years/{id}",
+    "file": "src/main/java/com/schooleERP/controller/AcademicYearController.java",
+    "line": 48,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<AcademicYearResponse> getAcademicYearById( @PathVariable Long id"
+  },
+  {
+    "method": "GET",
+    "url": "/api/academic-years/active",
+    "file": "src/main/java/com/schooleERP/controller/AcademicYearController.java",
+    "line": 59,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<AcademicYearResponse> getActiveAcademicYear("
+  },
+  {
+    "method": "PUT",
+    "url": "/api/academic-years/{id}",
+    "file": "src/main/java/com/schooleERP/controller/AcademicYearController.java",
+    "line": 69,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<AcademicYearResponse> updateAcademicYear( @PathVariable Long id, @Valid @RequestBody AcademicYearRequest request"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/academic-years/{id}",
+    "file": "src/main/java/com/schooleERP/controller/AcademicYearController.java",
+    "line": 81,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<Void> deleteAcademicYear( @PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/activities",
+    "file": "src/main/java/com/schooleERP/controller/ActivitiesController.java",
+    "line": 24,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<ActivitiesResponse> createActivity( @Valid @RequestBody ActivitiesRequest request "
+  },
+  {
+    "method": "GET",
+    "url": "/api/activities",
+    "file": "src/main/java/com/schooleERP/controller/ActivitiesController.java",
+    "line": 37,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ActivitiesResponse>> getAllActivities("
+  },
+  {
+    "method": "GET",
+    "url": "/api/activities/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ActivitiesController.java",
+    "line": 46,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<ActivitiesResponse> getActivityById( @PathVariable Long id "
+  },
+  {
+    "method": "GET",
+    "url": "/api/activities/type/{activityType}",
+    "file": "src/main/java/com/schooleERP/controller/ActivitiesController.java",
+    "line": 56,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ActivitiesResponse>> getActivitiesByType( @PathVariable String activityType "
+  },
+  {
+    "method": "GET",
+    "url": "/api/activities/active/{active}",
+    "file": "src/main/java/com/schooleERP/controller/ActivitiesController.java",
+    "line": 66,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ActivitiesResponse>> getActivitiesByActiveStatus( @PathVariable boolean active "
+  },
+  {
+    "method": "GET",
+    "url": "/api/activities/search",
+    "file": "src/main/java/com/schooleERP/controller/ActivitiesController.java",
+    "line": 76,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ActivitiesResponse>> searchActivitiesByName( @RequestParam String activityName "
+  },
+  {
+    "method": "PUT",
+    "url": "/api/activities/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ActivitiesController.java",
+    "line": 86,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<ActivitiesResponse> updateActivity( @PathVariable Long id, @Valid @RequestBody ActivitiesRequest request "
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/activities/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ActivitiesController.java",
+    "line": 97,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<Void> deleteActivity( @PathVariable Long id "
+  },
+  {
+    "method": "POST",
+    "url": "/api/announcements",
+    "file": "src/main/java/com/schooleERP/controller/AnnouncementController.java",
+    "line": 27,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<AnnouncementResponse> createAnnouncement( @Valid @RequestBody AnnouncementRequest request "
+  },
+  {
+    "method": "GET",
+    "url": "/api/announcements",
+    "file": "src/main/java/com/schooleERP/controller/AnnouncementController.java",
+    "line": 40,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<AnnouncementResponse>> getAllAnnouncements("
+  },
+  {
+    "method": "GET",
+    "url": "/api/announcements/{id}",
+    "file": "src/main/java/com/schooleERP/controller/AnnouncementController.java",
+    "line": 50,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<AnnouncementResponse> getAnnouncementById(@PathVariable Long id "
+  },
+  {
+    "method": "GET",
+    "url": "/api/announcements/audience/{audience}",
+    "file": "src/main/java/com/schooleERP/controller/AnnouncementController.java",
+    "line": 60,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<AnnouncementResponse>> getAnnouncementsByAudience( @PathVariable String audience "
+  },
+  {
+    "method": "GET",
+    "url": "/api/announcements/active",
+    "file": "src/main/java/com/schooleERP/controller/AnnouncementController.java",
+    "line": 72,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<AnnouncementResponse>> getActiveAnnouncements("
+  },
+  {
+    "method": "GET",
+    "url": "/api/announcements/audience/{audience}/active",
+    "file": "src/main/java/com/schooleERP/controller/AnnouncementController.java",
+    "line": 83,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<AnnouncementResponse>> getActiveAnnouncementsByAudience( @PathVariable String audience "
+  },
+  {
+    "method": "GET",
+    "url": "/api/announcements/search",
+    "file": "src/main/java/com/schooleERP/controller/AnnouncementController.java",
+    "line": 95,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<AnnouncementResponse>> searchAnnouncementsByTitle( @RequestParam String title "
+  },
+  {
+    "method": "PUT",
+    "url": "/api/announcements/{id}",
+    "file": "src/main/java/com/schooleERP/controller/AnnouncementController.java",
+    "line": 107,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<AnnouncementResponse> updateAnnouncement( @PathVariable Long id, @Valid @RequestBody AnnouncementRequest request "
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/announcements/{id}",
+    "file": "src/main/java/com/schooleERP/controller/AnnouncementController.java",
+    "line": 121,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteAnnouncement( @PathVariable Long id "
+  },
+  {
+    "method": "POST",
+    "url": "/api/audit-logs",
+    "file": "src/main/java/com/schooleERP/controller/AuditLogController.java",
+    "line": 25,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<AuditLogResponse> createAuditLog(@Valid @RequestBody AuditLogRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/audit-logs",
+    "file": "src/main/java/com/schooleERP/controller/AuditLogController.java",
+    "line": 35,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<List<AuditLogResponse>> getAllAuditLogs("
+  },
+  {
+    "method": "GET",
+    "url": "/api/audit-logs/{id}",
+    "file": "src/main/java/com/schooleERP/controller/AuditLogController.java",
+    "line": 42,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<AuditLogResponse> getAuditLogById(@PathVariable Long id"
+  },
+  {
+    "method": "GET",
+    "url": "/api/audit-logs/user/{userId}",
+    "file": "src/main/java/com/schooleERP/controller/AuditLogController.java",
+    "line": 50,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<List<AuditLogResponse>> getAuditLogsByUser(@PathVariable Long userId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/audit-logs/action/{action}",
+    "file": "src/main/java/com/schooleERP/controller/AuditLogController.java",
+    "line": 58,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<List<AuditLogResponse>> getAuditLogsByAction(@PathVariable String action"
+  },
+  {
+    "method": "GET",
+    "url": "/api/audit-logs/entity/{entityName}",
+    "file": "src/main/java/com/schooleERP/controller/AuditLogController.java",
+    "line": 67,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<List<AuditLogResponse>> getAuditLogsByEntityName(@PathVariable String entityName"
+  },
+  {
+    "method": "GET",
+    "url": "/api/audit-logs/entity/{entityName}/{entityId}",
+    "file": "src/main/java/com/schooleERP/controller/AuditLogController.java",
+    "line": 75,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<List<AuditLogResponse>> getAuditLogsByEntity(@PathVariable String entityName, @PathVariable Long entityId"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/audit-logs/{id}",
+    "file": "src/main/java/com/schooleERP/controller/AuditLogController.java",
+    "line": 84,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<Void> deleteAuditLog(@PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/auth/login",
+    "file": "src/main/java/com/schooleERP/controller/AuthController.java",
+    "line": 20,
+    "authorization": "SecurityConfig fallback",
+    "signature": "ResponseEntity<LoginResponse> login( @Valid @RequestBody LoginRequest request"
+  },
+  {
+    "method": "POST",
+    "url": "/api/class-sections",
+    "file": "src/main/java/com/schooleERP/controller/ClassSectionController.java",
+    "line": 25,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<ClassSectionResponse> createClassSection( @Valid @RequestBody ClassSectionRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/class-sections",
+    "file": "src/main/java/com/schooleERP/controller/ClassSectionController.java",
+    "line": 35,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ClassSectionResponse>> getAllClassSections("
+  },
+  {
+    "method": "GET",
+    "url": "/api/class-sections/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ClassSectionController.java",
+    "line": 44,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<ClassSectionResponse> getClassSectionById( @PathVariable Long id"
+  },
+  {
+    "method": "GET",
+    "url": "/api/class-sections/academic-year/{academicYearId}",
+    "file": "src/main/java/com/schooleERP/controller/ClassSectionController.java",
+    "line": 54,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ClassSectionResponse>> getByAcademicYear( @PathVariable Long academicYearId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/class-sections/standard/{standardId}",
+    "file": "src/main/java/com/schooleERP/controller/ClassSectionController.java",
+    "line": 66,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ClassSectionResponse>> getByStandard( @PathVariable Long standardId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/class-sections/academic-year/{academicYearId}/standard/{standardId}",
+    "file": "src/main/java/com/schooleERP/controller/ClassSectionController.java",
+    "line": 78,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ClassSectionResponse>> getByAcademicYearAndStandard( @PathVariable Long academicYearId, @PathVariable Long standardId"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/class-sections/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ClassSectionController.java",
+    "line": 96,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<ClassSectionResponse> updateClassSection( @PathVariable Long id, @Valid @RequestBody ClassSectionRequest request"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/class-sections/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ClassSectionController.java",
+    "line": 107,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<Void> deleteClassSection( @PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/class-subjects",
+    "file": "src/main/java/com/schooleERP/controller/ClassSubjectController.java",
+    "line": 30,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<ClassSubjectResponse> createClassSubject( @Valid @RequestBody ClassSubjectRequest request "
+  },
+  {
+    "method": "GET",
+    "url": "/api/class-subjects",
+    "file": "src/main/java/com/schooleERP/controller/ClassSubjectController.java",
+    "line": 49,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ClassSubjectResponse>> getAllClassSubjects("
+  },
+  {
+    "method": "GET",
+    "url": "/api/class-subjects/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ClassSubjectController.java",
+    "line": 62,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<ClassSubjectResponse> getClassSubjectById( @PathVariable Long id "
+  },
+  {
+    "method": "GET",
+    "url": "/api/class-subjects/academic-year/{academicYearId}",
+    "file": "src/main/java/com/schooleERP/controller/ClassSubjectController.java",
+    "line": 77,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ClassSubjectResponse>> getByAcademicYear( @PathVariable Long academicYearId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/class-subjects/standard/{standardId}",
+    "file": "src/main/java/com/schooleERP/controller/ClassSubjectController.java",
+    "line": 94,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ClassSubjectResponse>> getByStandard( @PathVariable Long standardId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/class-subjects/subject/{subjectId}",
+    "file": "src/main/java/com/schooleERP/controller/ClassSubjectController.java",
+    "line": 111,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ClassSubjectResponse>> getBySubject( @PathVariable Long subjectId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/class-subjects/academic-year/{academicYearId}/standard/{standardId}",
+    "file": "src/main/java/com/schooleERP/controller/ClassSubjectController.java",
+    "line": 128,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ClassSubjectResponse>> getByAcademicYearAndStandard( @PathVariable Long academicYearId, @PathVariable Long standardId "
+  },
+  {
+    "method": "PUT",
+    "url": "/api/class-subjects/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ClassSubjectController.java",
+    "line": 148,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<ClassSubjectResponse> updateClassSubject( @PathVariable Long id, @Valid @RequestBody ClassSubjectRequest request "
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/class-subjects/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ClassSubjectController.java",
+    "line": 167,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteClassSubject( @PathVariable Long id "
+  },
+  {
+    "method": "POST",
+    "url": "/api/documents",
+    "file": "src/main/java/com/schooleERP/controller/DocumentController.java",
+    "line": 29,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<DocumentResponse> createDocument( @Valid @ModelAttribute DocumentRequest request, @RequestParam(\"file\") MultipartFile file"
+  },
+  {
+    "method": "GET",
+    "url": "/api/documents",
+    "file": "src/main/java/com/schooleERP/controller/DocumentController.java",
+    "line": 41,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<DocumentResponse>> getAllDocuments("
+  },
+  {
+    "method": "GET",
+    "url": "/api/documents/{id}",
+    "file": "src/main/java/com/schooleERP/controller/DocumentController.java",
+    "line": 47,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<DocumentResponse> getDocumentById( @PathVariable Long id"
+  },
+  {
+    "method": "GET",
+    "url": "/api/documents/student/{studentId}",
+    "file": "src/main/java/com/schooleERP/controller/DocumentController.java",
+    "line": 54,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<DocumentResponse>> getDocumentsByStudent( @PathVariable Long studentId"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/documents/{id}",
+    "file": "src/main/java/com/schooleERP/controller/DocumentController.java",
+    "line": 63,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<DocumentResponse> updateDocument( @PathVariable Long id, @Valid @RequestBody DocumentRequest request"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/documents/{id}/file",
+    "file": "src/main/java/com/schooleERP/controller/DocumentController.java",
+    "line": 73,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<DocumentResponse> replaceDocumentFile( @PathVariable Long id, @RequestParam(\"file\") MultipartFile file"
+  },
+  {
+    "method": "GET",
+    "url": "/api/documents/{id}/download",
+    "file": "src/main/java/com/schooleERP/controller/DocumentController.java",
+    "line": 83,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<byte[]> downloadDocument( @PathVariable Long id"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/documents/{id}",
+    "file": "src/main/java/com/schooleERP/controller/DocumentController.java",
+    "line": 105,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteDocument( @PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/exams",
+    "file": "src/main/java/com/schooleERP/controller/ExamController.java",
+    "line": 24,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<ExamResponse> createExam( @Valid @RequestBody ExamRequest request "
+  },
+  {
+    "method": "GET",
+    "url": "/api/exams",
+    "file": "src/main/java/com/schooleERP/controller/ExamController.java",
+    "line": 36,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ExamResponse>> getAllExams("
+  },
+  {
+    "method": "GET",
+    "url": "/api/exams/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ExamController.java",
+    "line": 45,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<ExamResponse> getExamById( @PathVariable Long id "
+  },
+  {
+    "method": "GET",
+    "url": "/api/exams/academic-year/{academicYearId}",
+    "file": "src/main/java/com/schooleERP/controller/ExamController.java",
+    "line": 55,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ExamResponse>> getExamsByAcademicYear( @PathVariable Long academicYearId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/exams/standard/{standardId}",
+    "file": "src/main/java/com/schooleERP/controller/ExamController.java",
+    "line": 65,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ExamResponse>> getExamsByStandard( @PathVariable Long standardId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/exams/academic-year/{academicYearId}/standard/{standardId}",
+    "file": "src/main/java/com/schooleERP/controller/ExamController.java",
+    "line": 75,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ExamResponse>> getExamsByAcademicYearAndStandard( @PathVariable Long academicYearId, @PathVariable Long standardId "
+  },
+  {
+    "method": "PUT",
+    "url": "/api/exams/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ExamController.java",
+    "line": 90,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<ExamResponse> updateExam( @PathVariable Long id, @Valid @RequestBody ExamRequest request "
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/exams/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ExamController.java",
+    "line": 101,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteExam( @PathVariable Long id "
+  },
+  {
+    "method": "POST",
+    "url": "/api/fee-payments",
+    "file": "src/main/java/com/schooleERP/controller/FeePaymentController.java",
+    "line": 28,
+    "authorization": "SecurityConfig fallback",
+    "signature": "ResponseEntity<FeePaymentResponse> createPayment( @Valid @RequestBody FeePaymentRequest request "
+  },
+  {
+    "method": "GET",
+    "url": "/api/fee-payments",
+    "file": "src/main/java/com/schooleERP/controller/FeePaymentController.java",
+    "line": 43,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<FeePaymentResponse>> getAllPayments("
+  },
+  {
+    "method": "GET",
+    "url": "/api/fee-payments/{id}",
+    "file": "src/main/java/com/schooleERP/controller/FeePaymentController.java",
+    "line": 54,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<FeePaymentResponse> getPaymentById( @PathVariable Long id "
+  },
+  {
+    "method": "GET",
+    "url": "/api/fee-payments/student-fee/{studentFeeId}",
+    "file": "src/main/java/com/schooleERP/controller/FeePaymentController.java",
+    "line": 64,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<FeePaymentResponse>> getPaymentsByStudentFee( @PathVariable Long studentFeeId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/fee-payments/date/{paymentDate}",
+    "file": "src/main/java/com/schooleERP/controller/FeePaymentController.java",
+    "line": 78,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<FeePaymentResponse>> getPaymentsByDate( @PathVariable LocalDate paymentDate "
+  },
+  {
+    "method": "GET",
+    "url": "/api/fee-payments/receipt/{receiptNumber}",
+    "file": "src/main/java/com/schooleERP/controller/FeePaymentController.java",
+    "line": 88,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<FeePaymentResponse> getPaymentByReceiptNumber(@PathVariable String receiptNumber "
+  },
+  {
+    "method": "GET",
+    "url": "/api/fee-payments/method/{paymentMethod}",
+    "file": "src/main/java/com/schooleERP/controller/FeePaymentController.java",
+    "line": 98,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<FeePaymentResponse>> getPaymentsByMethod( @PathVariable String paymentMethod "
+  },
+  {
+    "method": "PUT",
+    "url": "/api/fee-payments/{id}",
+    "file": "src/main/java/com/schooleERP/controller/FeePaymentController.java",
+    "line": 108,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<FeePaymentResponse> updatePayment(@PathVariable Long id, @Valid @RequestBody FeePaymentRequest request "
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/fee-payments/{id}",
+    "file": "src/main/java/com/schooleERP/controller/FeePaymentController.java",
+    "line": 117,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deletePayment( @PathVariable Long id "
+  },
+  {
+    "method": "POST",
+    "url": "/api/notifications",
+    "file": "src/main/java/com/schooleERP/controller/NotificationController.java",
+    "line": 25,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<NotificationResponse> createNotification( @Valid @RequestBody NotificationRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/notifications",
+    "file": "src/main/java/com/schooleERP/controller/NotificationController.java",
+    "line": 39,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<NotificationResponse>> getAllNotifications("
+  },
+  {
+    "method": "GET",
+    "url": "/api/notifications/{id}",
+    "file": "src/main/java/com/schooleERP/controller/NotificationController.java",
+    "line": 49,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<NotificationResponse> getNotificationById( @PathVariable Long id"
+  },
+  {
+    "method": "GET",
+    "url": "/api/notifications/user/{userId}",
+    "file": "src/main/java/com/schooleERP/controller/NotificationController.java",
+    "line": 60,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<NotificationResponse>> getNotificationsByUser( @PathVariable Long userId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/notifications/user/{userId}/unread",
+    "file": "src/main/java/com/schooleERP/controller/NotificationController.java",
+    "line": 71,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<NotificationResponse>> getUnreadNotificationsByUser( @PathVariable Long userId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/notifications/type/{notificationType}",
+    "file": "src/main/java/com/schooleERP/controller/NotificationController.java",
+    "line": 82,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<NotificationResponse>> getNotificationsByType( @PathVariable String notificationType"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/notifications/{id}/read",
+    "file": "src/main/java/com/schooleERP/controller/NotificationController.java",
+    "line": 93,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<NotificationResponse> markAsRead( @PathVariable Long id"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/notifications/{id}",
+    "file": "src/main/java/com/schooleERP/controller/NotificationController.java",
+    "line": 104,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<Void> deleteNotification( @PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/parents-guardians",
+    "file": "src/main/java/com/schooleERP/controller/ParentsGuardiansController.java",
+    "line": 30,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<ParentsGuardiansResponse> createParentGuardian( @Valid @RequestBody ParentsGuardiansRequest request "
+  },
+  {
+    "method": "GET",
+    "url": "/api/parents-guardians",
+    "file": "src/main/java/com/schooleERP/controller/ParentsGuardiansController.java",
+    "line": 48,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ParentsGuardiansResponse>> getAllParentsGuardians("
+  },
+  {
+    "method": "GET",
+    "url": "/api/parents-guardians/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ParentsGuardiansController.java",
+    "line": 62,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<ParentsGuardiansResponse> getParentGuardianById( @PathVariable Long id "
+  },
+  {
+    "method": "GET",
+    "url": "/api/parents-guardians/student/{studentId}",
+    "file": "src/main/java/com/schooleERP/controller/ParentsGuardiansController.java",
+    "line": 79,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<ParentsGuardiansResponse>> getParentsGuardiansByStudent( @PathVariable Long studentId "
+  },
+  {
+    "method": "PUT",
+    "url": "/api/parents-guardians/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ParentsGuardiansController.java",
+    "line": 96,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<ParentsGuardiansResponse> updateParentGuardian( @PathVariable Long id, @Valid @RequestBody ParentsGuardiansRequest request "
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/parents-guardians/{id}",
+    "file": "src/main/java/com/schooleERP/controller/ParentsGuardiansController.java",
+    "line": 114,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteParentGuardian( @PathVariable Long id "
+  },
+  {
+    "method": "POST",
+    "url": "/api/school",
+    "file": "src/main/java/com/schooleERP/controller/SchoolInformationController.java",
+    "line": 26,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<SchoolInformationResponse> createSchool( @Valid @RequestBody SchoolInformationRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/school",
+    "file": "src/main/java/com/schooleERP/controller/SchoolInformationController.java",
+    "line": 39,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<SchoolInformationResponse>> getAllSchools("
+  },
+  {
+    "method": "GET",
+    "url": "/api/school/{id}",
+    "file": "src/main/java/com/schooleERP/controller/SchoolInformationController.java",
+    "line": 49,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<SchoolInformationResponse> getSchoolById( @PathVariable Long id"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/school/{id}",
+    "file": "src/main/java/com/schooleERP/controller/SchoolInformationController.java",
+    "line": 60,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<SchoolInformationResponse> updateSchool( @PathVariable Long id, @Valid @RequestBody SchoolInformationRequest request"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/school/{id}",
+    "file": "src/main/java/com/schooleERP/controller/SchoolInformationController.java",
+    "line": 72,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<Void> deleteSchool( @PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/standards",
+    "file": "src/main/java/com/schooleERP/controller/StandardController.java",
+    "line": 25,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<StandardResponse> createStandard( @Valid @RequestBody StandardRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/standards",
+    "file": "src/main/java/com/schooleERP/controller/StandardController.java",
+    "line": 38,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StandardResponse>> getAllStandards("
+  },
+  {
+    "method": "GET",
+    "url": "/api/standards/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StandardController.java",
+    "line": 48,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StandardResponse> getStandardById( @PathVariable Long id"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/standards/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StandardController.java",
+    "line": 59,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<StandardResponse> updateStandard( @PathVariable Long id, @Valid @RequestBody StandardRequest request"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/standards/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StandardController.java",
+    "line": 71,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<Void> deleteStandard( @PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/student-achievements",
+    "file": "src/main/java/com/schooleERP/controller/StudentAchievementController.java",
+    "line": 30,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentAchievementResponse> createAchievement( @Valid @RequestBody StudentAchievementRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-achievements",
+    "file": "src/main/java/com/schooleERP/controller/StudentAchievementController.java",
+    "line": 44,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAchievementResponse>> getAllAchievements("
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-achievements/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAchievementController.java",
+    "line": 55,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentAchievementResponse> getAchievementById( @PathVariable Long id"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-achievements/student/{studentId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAchievementController.java",
+    "line": 66,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAchievementResponse>> getAchievementsByStudent(@PathVariable Long studentId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-achievements/type/{achievementType}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAchievementController.java",
+    "line": 77,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAchievementResponse>> getAchievementsByType(@PathVariable String achievementType"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-achievements/level/{level}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAchievementController.java",
+    "line": 88,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAchievementResponse>> getAchievementsByLevel(@PathVariable String level"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-achievements/position/{position}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAchievementController.java",
+    "line": 99,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAchievementResponse>> getAchievementsByPosition(@PathVariable String position"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-achievements/student/{studentId}/type/{achievementType}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAchievementController.java",
+    "line": 110,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAchievementResponse>> getAchievementsByStudentAndType( @PathVariable Long studentId, @PathVariable String achievementType"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/student-achievements/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAchievementController.java",
+    "line": 126,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentAchievementResponse> updateAchievement( @PathVariable Long id, @Valid @RequestBody StudentAchievementRequest request"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/student-achievements/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAchievementController.java",
+    "line": 138,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteAchievement( @PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/student-activities-participation",
+    "file": "src/main/java/com/schooleERP/controller/StudentActivitiesParticipationController.java",
+    "line": 26,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentActivitiesParticipationResponse> createParticipation( @Valid @RequestBody StudentActivitiesParticipationRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-activities-participation",
+    "file": "src/main/java/com/schooleERP/controller/StudentActivitiesParticipationController.java",
+    "line": 40,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentActivitiesParticipationResponse>> getAllParticipations("
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-activities-participation/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentActivitiesParticipationController.java",
+    "line": 50,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentActivitiesParticipationResponse> getParticipationById(@PathVariable Long id"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-activities-participation/student/{studentId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentActivitiesParticipationController.java",
+    "line": 60,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentActivitiesParticipationResponse>> getParticipationsByStudent(@PathVariable Long studentId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-activities-participation/activity/{activityId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentActivitiesParticipationController.java",
+    "line": 70,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentActivitiesParticipationResponse>> getParticipationsByActivity(@PathVariable Long activityId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-activities-participation/date/{participationDate}",
+    "file": "src/main/java/com/schooleERP/controller/StudentActivitiesParticipationController.java",
+    "line": 80,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentActivitiesParticipationResponse>> getParticipationsByDate( @PathVariable LocalDate participationDate"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/student-activities-participation/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentActivitiesParticipationController.java",
+    "line": 92,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentActivitiesParticipationResponse> updateParticipation( @PathVariable Long id, @Valid @RequestBody StudentActivitiesParticipationRequest request"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/student-activities-participation/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentActivitiesParticipationController.java",
+    "line": 104,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<Void> deleteParticipation( @PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/student-addresses",
+    "file": "src/main/java/com/schooleERP/controller/StudentAddressController.java",
+    "line": 26,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<StudentAddressResponse> createAddress( @Valid @RequestBody StudentAddressRequest request "
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-addresses",
+    "file": "src/main/java/com/schooleERP/controller/StudentAddressController.java",
+    "line": 39,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAddressResponse>> getAllAddresses("
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-addresses/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAddressController.java",
+    "line": 48,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentAddressResponse> getAddressById( @PathVariable Long id "
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-addresses/student/{studentId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAddressController.java",
+    "line": 58,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentAddressResponse> getAddressByStudent( @PathVariable Long studentId "
+  },
+  {
+    "method": "PUT",
+    "url": "/api/student-addresses/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAddressController.java",
+    "line": 68,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<StudentAddressResponse> updateAddress( @PathVariable Long id, @Valid @RequestBody StudentAddressRequest request "
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/student-addresses/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAddressController.java",
+    "line": 79,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteAddress( @PathVariable Long id "
+  },
+  {
+    "method": "POST",
+    "url": "/api/student-admissions",
+    "file": "src/main/java/com/schooleERP/controller/StudentAdmissionController.java",
+    "line": 30,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<StudentAdmissionResponse> createAdmission( @Valid @RequestBody StudentAdmissionRequest request "
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-admissions",
+    "file": "src/main/java/com/schooleERP/controller/StudentAdmissionController.java",
+    "line": 48,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAdmissionResponse>> getAllAdmissions("
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-admissions/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAdmissionController.java",
+    "line": 61,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentAdmissionResponse> getAdmissionById( @PathVariable Long id "
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-admissions/student/{studentId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAdmissionController.java",
+    "line": 76,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentAdmissionResponse> getAdmissionByStudentId( @PathVariable Long studentId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-admissions/academic-year/{academicYearId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAdmissionController.java",
+    "line": 92,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAdmissionResponse>> getAdmissionsByAcademicYear( @PathVariable Long academicYearId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-admissions/standard/{standardId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAdmissionController.java",
+    "line": 109,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAdmissionResponse>> getAdmissionsByStandard( @PathVariable Long standardId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-admissions/class-section/{classSectionId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAdmissionController.java",
+    "line": 127,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAdmissionResponse>> getAdmissionsByClassSection( @PathVariable Long classSectionId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-admissions/status/{admissionStatus}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAdmissionController.java",
+    "line": 144,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAdmissionResponse>> getAdmissionsByStatus( @PathVariable String admissionStatus "
+  },
+  {
+    "method": "PUT",
+    "url": "/api/student-admissions/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAdmissionController.java",
+    "line": 161,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<StudentAdmissionResponse> updateAdmission( @PathVariable Long id, @Valid @RequestBody StudentAdmissionRequest request "
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/student-admissions/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAdmissionController.java",
+    "line": 177,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteAdmission( @PathVariable Long id "
+  },
+  {
+    "method": "POST",
+    "url": "/api/attendance",
+    "file": "src/main/java/com/schooleERP/controller/StudentAttendanceController.java",
+    "line": 28,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentAttendanceResponse> markAttendance( @Valid @RequestBody StudentAttendanceRequest request "
+  },
+  {
+    "method": "GET",
+    "url": "/api/attendance",
+    "file": "src/main/java/com/schooleERP/controller/StudentAttendanceController.java",
+    "line": 41,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAttendanceResponse>> getAllAttendance("
+  },
+  {
+    "method": "GET",
+    "url": "/api/attendance/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAttendanceController.java",
+    "line": 50,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentAttendanceResponse> getAttendanceById( @PathVariable Long id "
+  },
+  {
+    "method": "GET",
+    "url": "/api/attendance/student/{studentId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAttendanceController.java",
+    "line": 60,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAttendanceResponse>> getAttendanceByStudent( @PathVariable Long studentId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/attendance/date/{attendanceDate}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAttendanceController.java",
+    "line": 71,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentAttendanceResponse>> getAttendanceByDate( @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate attendanceDate "
+  },
+  {
+    "method": "PUT",
+    "url": "/api/attendance/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAttendanceController.java",
+    "line": 84,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentAttendanceResponse> updateAttendance( @PathVariable Long id, @Valid @RequestBody StudentAttendanceRequest request "
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/attendance/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentAttendanceController.java",
+    "line": 95,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteAttendance( @PathVariable Long id "
+  },
+  {
+    "method": "POST",
+    "url": "/api/students",
+    "file": "src/main/java/com/schooleERP/controller/StudentController.java",
+    "line": 28,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<StudentResponse> createStudent( @Valid @RequestBody StudentRequest request "
+  },
+  {
+    "method": "GET",
+    "url": "/api/students",
+    "file": "src/main/java/com/schooleERP/controller/StudentController.java",
+    "line": 46,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentResponse>> getAllStudents("
+  },
+  {
+    "method": "GET",
+    "url": "/api/students/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentController.java",
+    "line": 59,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentResponse> getStudentById( @PathVariable Long id "
+  },
+  {
+    "method": "GET",
+    "url": "/api/students/admission/{admissionNumber}",
+    "file": "src/main/java/com/schooleERP/controller/StudentController.java",
+    "line": 75,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentResponse> getStudentByAdmissionNumber( @PathVariable String admissionNumber "
+  },
+  {
+    "method": "GET",
+    "url": "/api/students/class-section/{classSectionId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentController.java",
+    "line": 93,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentResponse>> getStudentsByClassSection( @PathVariable Long classSectionId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/students/active",
+    "file": "src/main/java/com/schooleERP/controller/StudentController.java",
+    "line": 110,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentResponse>> getActiveStudents("
+  },
+  {
+    "method": "PUT",
+    "url": "/api/students/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentController.java",
+    "line": 123,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<StudentResponse> updateStudent( @PathVariable Long id, @Valid @RequestBody StudentRequest request "
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/students/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentController.java",
+    "line": 139,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteStudent( @PathVariable Long id "
+  },
+  {
+    "method": "POST",
+    "url": "/api/disciplinary-records",
+    "file": "src/main/java/com/schooleERP/controller/StudentDisciplinaryRecordController.java",
+    "line": 25,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<StudentDisciplinaryRecordResponse> createRecord(@Valid @RequestBody StudentDisciplinaryRecordRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/disciplinary-records",
+    "file": "src/main/java/com/schooleERP/controller/StudentDisciplinaryRecordController.java",
+    "line": 34,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentDisciplinaryRecordResponse>> getAllRecords("
+  },
+  {
+    "method": "GET",
+    "url": "/api/disciplinary-records/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentDisciplinaryRecordController.java",
+    "line": 42,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentDisciplinaryRecordResponse> getRecordById(@PathVariable Long id"
+  },
+  {
+    "method": "GET",
+    "url": "/api/disciplinary-records/student/{studentId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentDisciplinaryRecordController.java",
+    "line": 51,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentDisciplinaryRecordResponse>> getRecordsByStudent(@PathVariable Long studentId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/disciplinary-records/incident-type/{incidentType}",
+    "file": "src/main/java/com/schooleERP/controller/StudentDisciplinaryRecordController.java",
+    "line": 60,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentDisciplinaryRecordResponse>> getRecordsByIncidentType(@PathVariable String incidentType "
+  },
+  {
+    "method": "GET",
+    "url": "/api/disciplinary-records/resolved/{resolved}",
+    "file": "src/main/java/com/schooleERP/controller/StudentDisciplinaryRecordController.java",
+    "line": 69,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentDisciplinaryRecordResponse>> getRecordsByResolvedStatus(@PathVariable boolean resolved"
+  },
+  {
+    "method": "GET",
+    "url": "/api/disciplinary-records/student/{studentId}/resolved/{resolved}",
+    "file": "src/main/java/com/schooleERP/controller/StudentDisciplinaryRecordController.java",
+    "line": 78,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentDisciplinaryRecordResponse>> getRecordsByStudentAndResolvedStatus(@PathVariable Long studentId, @PathVariable boolean resolved"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/disciplinary-records/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentDisciplinaryRecordController.java",
+    "line": 86,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<StudentDisciplinaryRecordResponse> updateRecord(@PathVariable Long id, @Valid @RequestBody StudentDisciplinaryRecordRequest request "
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/disciplinary-records/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentDisciplinaryRecordController.java",
+    "line": 95,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteRecord(@PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/student-fees",
+    "file": "src/main/java/com/schooleERP/controller/StudentFeesController.java",
+    "line": 25,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<StudentFeesResponse> createFee( @Valid @RequestBody StudentFeesRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-fees",
+    "file": "src/main/java/com/schooleERP/controller/StudentFeesController.java",
+    "line": 35,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentFeesResponse>> getAllFees("
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-fees/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentFeesController.java",
+    "line": 44,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentFeesResponse> getFeeById( @PathVariable Long id"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-fees/student/{studentId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentFeesController.java",
+    "line": 54,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentFeesResponse>> getFeesByStudent( @PathVariable Long studentId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-fees/academic-year/{academicYearId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentFeesController.java",
+    "line": 64,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentFeesResponse>> getFeesByAcademicYear( @PathVariable Long academicYearId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-fees/student/{studentId}/academic-year/{academicYearId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentFeesController.java",
+    "line": 74,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentFeesResponse>> getFeesByStudentAndAcademicYear( @PathVariable Long studentId, @PathVariable Long academicYearId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-fees/status/{status}",
+    "file": "src/main/java/com/schooleERP/controller/StudentFeesController.java",
+    "line": 89,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentFeesResponse>> getFeesByStatus( @PathVariable String status"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-fees/type/{feeType}",
+    "file": "src/main/java/com/schooleERP/controller/StudentFeesController.java",
+    "line": 99,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentFeesResponse>> getFeesByType( @PathVariable String feeType"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/student-fees/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentFeesController.java",
+    "line": 108,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<StudentFeesResponse> updateFee( @PathVariable Long id, @Valid @RequestBody StudentFeesRequest request"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/student-fees/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentFeesController.java",
+    "line": 116,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteFee( @PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/student-marks",
+    "file": "src/main/java/com/schooleERP/controller/StudentMarksController.java",
+    "line": 24,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentMarksResponse> addMarks(@Valid @RequestBody StudentMarksRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-marks",
+    "file": "src/main/java/com/schooleERP/controller/StudentMarksController.java",
+    "line": 31,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentMarksResponse>> getAllMarks("
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-marks/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentMarksController.java",
+    "line": 37,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentMarksResponse> getMarksById(@PathVariable Long id"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-marks/student/{studentId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentMarksController.java",
+    "line": 43,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentMarksResponse>> getMarksByStudent(@PathVariable Long studentId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-marks/exam/{examId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentMarksController.java",
+    "line": 50,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentMarksResponse>> getMarksByExam(@PathVariable Long examId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-marks/subject/{subjectId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentMarksController.java",
+    "line": 58,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentMarksResponse>> getMarksBySubject(@PathVariable Long subjectId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-marks/student/{studentId}/exam/{examId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentMarksController.java",
+    "line": 66,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentMarksResponse>> getMarksByStudentAndExam(@PathVariable Long studentId, @PathVariable Long examId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-marks/exam/{examId}/subject/{subjectId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentMarksController.java",
+    "line": 72,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentMarksResponse>> getMarksByExamAndSubject(@PathVariable Long examId, @PathVariable Long subjectId"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/student-marks/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentMarksController.java",
+    "line": 78,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentMarksResponse> updateMarks(@PathVariable Long id, @Valid @RequestBody StudentMarksRequest request"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/student-marks/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentMarksController.java",
+    "line": 84,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteMarks(@PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/student-performance",
+    "file": "src/main/java/com/schooleERP/controller/StudentPerformanceSummaryController.java",
+    "line": 25,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentPerformanceSummaryResponse> generateSummary( @Valid @RequestBody StudentPerformanceSummaryRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-performance",
+    "file": "src/main/java/com/schooleERP/controller/StudentPerformanceSummaryController.java",
+    "line": 35,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentPerformanceSummaryResponse>> getAllSummaries("
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-performance/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentPerformanceSummaryController.java",
+    "line": 44,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentPerformanceSummaryResponse> getSummaryById( @PathVariable Long id"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-performance/student/{studentId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentPerformanceSummaryController.java",
+    "line": 54,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentPerformanceSummaryResponse>> getSummariesByStudent( @PathVariable Long studentId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-performance/exam/{examId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentPerformanceSummaryController.java",
+    "line": 64,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentPerformanceSummaryResponse>> getSummariesByExam( @PathVariable Long examId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-performance/student/{studentId}/exam/{examId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentPerformanceSummaryController.java",
+    "line": 74,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentPerformanceSummaryResponse> getSummaryByStudentAndExam( @PathVariable Long studentId, @PathVariable Long examId"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/student-performance/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentPerformanceSummaryController.java",
+    "line": 89,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentPerformanceSummaryResponse> updateSummary( @PathVariable Long id, @Valid @RequestBody StudentPerformanceSummaryRequest request"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/student-performance/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentPerformanceSummaryController.java",
+    "line": 100,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteSummary( @PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/student-promotion-history",
+    "file": "src/main/java/com/schooleERP/controller/StudentPromotionHistoryController.java",
+    "line": 25,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<StudentPromotionHistoryResponse> createPromotion( @Valid @RequestBody StudentPromotionHistoryRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-promotion-history",
+    "file": "src/main/java/com/schooleERP/controller/StudentPromotionHistoryController.java",
+    "line": 38,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentPromotionHistoryResponse>> getAllPromotions("
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-promotion-history/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentPromotionHistoryController.java",
+    "line": 48,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<StudentPromotionHistoryResponse> getPromotionById(@PathVariable Long id"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-promotion-history/student/{studentId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentPromotionHistoryController.java",
+    "line": 58,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentPromotionHistoryResponse>> getPromotionsByStudent(@PathVariable Long studentId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-promotion-history/from-academic-year/{academicYearId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentPromotionHistoryController.java",
+    "line": 68,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentPromotionHistoryResponse>> getPromotionsByFromAcademicYear( @PathVariable Long academicYearId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-promotion-history/to-academic-year/{academicYearId}",
+    "file": "src/main/java/com/schooleERP/controller/StudentPromotionHistoryController.java",
+    "line": 80,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentPromotionHistoryResponse>> getPromotionsByToAcademicYear( @PathVariable Long academicYearId"
+  },
+  {
+    "method": "GET",
+    "url": "/api/student-promotion-history/status/{status}",
+    "file": "src/main/java/com/schooleERP/controller/StudentPromotionHistoryController.java",
+    "line": 92,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<StudentPromotionHistoryResponse>> getPromotionsByStatus(@PathVariable String status"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/student-promotion-history/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentPromotionHistoryController.java",
+    "line": 102,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<StudentPromotionHistoryResponse> updatePromotion( @PathVariable Long id, @Valid @RequestBody StudentPromotionHistoryRequest request"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/student-promotion-history/{id}",
+    "file": "src/main/java/com/schooleERP/controller/StudentPromotionHistoryController.java",
+    "line": 114,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<Void> deletePromotion( @PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/subjects",
+    "file": "src/main/java/com/schooleERP/controller/SubjectController.java",
+    "line": 24,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<SubjectResponse> createSubject( @Valid @RequestBody SubjectRequest request"
+  },
+  {
+    "method": "GET",
+    "url": "/api/subjects",
+    "file": "src/main/java/com/schooleERP/controller/SubjectController.java",
+    "line": 34,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<SubjectResponse>> getAllSubjects("
+  },
+  {
+    "method": "GET",
+    "url": "/api/subjects/{id}",
+    "file": "src/main/java/com/schooleERP/controller/SubjectController.java",
+    "line": 43,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<SubjectResponse> getSubjectById( @PathVariable Long id"
+  },
+  {
+    "method": "PUT",
+    "url": "/api/subjects/{id}",
+    "file": "src/main/java/com/schooleERP/controller/SubjectController.java",
+    "line": 53,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<SubjectResponse> updateSubject( @PathVariable Long id, @Valid @RequestBody SubjectRequest request"
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/subjects/{id}",
+    "file": "src/main/java/com/schooleERP/controller/SubjectController.java",
+    "line": 64,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "ResponseEntity<Void> deleteSubject( @PathVariable Long id"
+  },
+  {
+    "method": "POST",
+    "url": "/api/teacher-assignments",
+    "file": "src/main/java/com/schooleERP/controller/TeacherClassSubjectAssignmentController.java",
+    "line": 30,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<TeacherClassSubjectAssignmentResponse> createAssignment( @Valid @RequestBody TeacherClassSubjectAssignmentRequest request "
+  },
+  {
+    "method": "GET",
+    "url": "/api/teacher-assignments",
+    "file": "src/main/java/com/schooleERP/controller/TeacherClassSubjectAssignmentController.java",
+    "line": 50,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity< List<TeacherClassSubjectAssignmentResponse>> getAllAssignments("
+  },
+  {
+    "method": "GET",
+    "url": "/api/teacher-assignments/{id}",
+    "file": "src/main/java/com/schooleERP/controller/TeacherClassSubjectAssignmentController.java",
+    "line": 65,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<TeacherClassSubjectAssignmentResponse> getAssignmentById( @PathVariable Long id "
+  },
+  {
+    "method": "GET",
+    "url": "/api/teacher-assignments/teacher/{teacherId}",
+    "file": "src/main/java/com/schooleERP/controller/TeacherClassSubjectAssignmentController.java",
+    "line": 81,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity< List<TeacherClassSubjectAssignmentResponse>> getByTeacher( @PathVariable Long teacherId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/teacher-assignments/class-section/{classSectionId}",
+    "file": "src/main/java/com/schooleERP/controller/TeacherClassSubjectAssignmentController.java",
+    "line": 98,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity< List<TeacherClassSubjectAssignmentResponse>> getByClassSection( @PathVariable Long classSectionId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/teacher-assignments/class-subject/{classSubjectId}",
+    "file": "src/main/java/com/schooleERP/controller/TeacherClassSubjectAssignmentController.java",
+    "line": 115,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity< List<TeacherClassSubjectAssignmentResponse>> getByClassSubject( @PathVariable Long classSubjectId "
+  },
+  {
+    "method": "GET",
+    "url": "/api/teacher-assignments/class-section/{classSectionId}/class-subject/{classSubjectId}",
+    "file": "src/main/java/com/schooleERP/controller/TeacherClassSubjectAssignmentController.java",
+    "line": 132,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity< List<TeacherClassSubjectAssignmentResponse>> getByClassSectionAndClassSubject( @PathVariable Long classSectionId, @PathVariable Long classSubjectId "
+  },
+  {
+    "method": "PUT",
+    "url": "/api/teacher-assignments/{id}",
+    "file": "src/main/java/com/schooleERP/controller/TeacherClassSubjectAssignmentController.java",
+    "line": 155,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<TeacherClassSubjectAssignmentResponse> updateAssignment( @PathVariable Long id, @Valid @RequestBody TeacherClassSubjectAssignmentRequest request "
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/teacher-assignments/{id}",
+    "file": "src/main/java/com/schooleERP/controller/TeacherClassSubjectAssignmentController.java",
+    "line": 176,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteAssignment( @PathVariable Long id "
+  },
+  {
+    "method": "POST",
+    "url": "/api/teachers",
+    "file": "src/main/java/com/schooleERP/controller/TeacherController.java",
+    "line": 28,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<TeacherResponse> createTeacher( @Valid @RequestBody TeacherRequest request "
+  },
+  {
+    "method": "GET",
+    "url": "/api/teachers",
+    "file": "src/main/java/com/schooleERP/controller/TeacherController.java",
+    "line": 46,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<List<TeacherResponse>> getAllTeachers("
+  },
+  {
+    "method": "GET",
+    "url": "/api/teachers/{id}",
+    "file": "src/main/java/com/schooleERP/controller/TeacherController.java",
+    "line": 59,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<TeacherResponse> getTeacherById( @PathVariable Long id "
+  },
+  {
+    "method": "GET",
+    "url": "/api/teachers/user/{userId}",
+    "file": "src/main/java/com/schooleERP/controller/TeacherController.java",
+    "line": 74,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "ResponseEntity<TeacherResponse> getTeacherByUserId( @PathVariable Long userId "
+  },
+  {
+    "method": "PUT",
+    "url": "/api/teachers/{id}",
+    "file": "src/main/java/com/schooleERP/controller/TeacherController.java",
+    "line": 89,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<TeacherResponse> updateTeacher( @PathVariable Long id, @Valid @RequestBody TeacherRequest request "
+  },
+  {
+    "method": "DELETE",
+    "url": "/api/teachers/{id}",
+    "file": "src/main/java/com/schooleERP/controller/TeacherController.java",
+    "line": 105,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "ResponseEntity<Void> deleteTeacher( @PathVariable Long id "
+  },
+  {
+    "method": "GET",
+    "url": "/api/test/admin",
+    "file": "src/main/java/com/schooleERP/controller/TestController.java",
+    "line": 12,
+    "authorization": "hasRole('ADMIN')",
+    "signature": "String admin("
+  },
+  {
+    "method": "GET",
+    "url": "/api/test/principal",
+    "file": "src/main/java/com/schooleERP/controller/TestController.java",
+    "line": 18,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL')",
+    "signature": "String principal("
+  },
+  {
+    "method": "GET",
+    "url": "/api/test/teacher",
+    "file": "src/main/java/com/schooleERP/controller/TestController.java",
+    "line": 24,
+    "authorization": "hasAnyRole('ADMIN', 'PRINCIPAL', 'TEACHER')",
+    "signature": "String teacher("
+  },
+  {
+    "method": "POST",
+    "url": "/api/users",
+    "file": "src/main/java/com/schooleERP/controller/UserController.java",
+    "line": 24,
+    "authorization": "SecurityConfig fallback",
+    "signature": "ResponseEntity<UserResponse> createUser(@Valid @RequestBody UserCreateRequest userRequest"
+  },
+  {
+    "method": "GET",
+    "url": "/api/users",
+    "file": "src/main/java/com/schooleERP/controller/UserController.java",
+    "line": 30,
+    "authorization": "SecurityConfig fallback",
+    "signature": "ResponseEntity<List<UserResponse>> listUsers("
+  }
+]

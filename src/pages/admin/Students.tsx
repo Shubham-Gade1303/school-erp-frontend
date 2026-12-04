@@ -1,10 +1,19 @@
 import axios from "axios";
 import {
+  ArrowRightLeft,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+  CircleAlert,
   Eye,
   GraduationCap,
   Pencil,
   RefreshCw,
   Search,
+  Settings,
+  UserX,
   UsersRound,
   X,
 } from "lucide-react";
@@ -24,6 +33,10 @@ import {
   getStandards,
 } from "../../services/admissionService";
 import {
+  changeStudentStatus,
+  getAllStudents,
+  getClassSectionStudentCountByStatus,
+  getStudentCountByStatus,
   getStudentActivitiesParticipation,
   getStudentById,
   getStudentDirectoryDocuments,
@@ -32,6 +45,7 @@ import {
   getStudentPerformance,
   getStudentPromotionHistory,
   getStudentsByClassSection,
+  getStudentsByStatus,
   updateStudent,
 } from "../../services/studentService";
 import { normalizeList } from "../admission/utils/format";
@@ -49,9 +63,10 @@ import type {
   StudentPerformanceSummary,
   StudentPromotionHistory,
   StudentRequest,
+  StudentStatus,
 } from "../../types/student";
 
-const PAGE_SIZE = 10;
+const DEFAULT_PAGE_SIZE = 10;
 const genders = ["Male", "Female", "Other"];
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
@@ -100,8 +115,30 @@ function createEmptyProfileData(): ProfileData {
     documents: [],
   };
 }
+
+function getStudentStatus(student: Student): StudentStatus {
+  if (student.status) return student.status;
+  return student.active ? "ACTIVE" : "INACTIVE";
+}
+
+function getStatusLabel(status: StudentStatus): string {
+  return status.charAt(0) + status.slice(1).toLowerCase();
+}
+
+function StudentStatusBadge({ status }: { status: StudentStatus }) {
+  return (
+    <span className={`status-badge student-status-${status.toLowerCase()}`}>
+      {getStatusLabel(status)}
+    </span>
+  );
+}
+
+function getAvailableStatuses(status: StudentStatus): StudentStatus[] {
+  if (status === "ACTIVE") return ["INACTIVE", "WITHDRAWN", "TRANSFERRED"];
+  if (status === "INACTIVE") return ["ACTIVE", "WITHDRAWN", "TRANSFERRED"];
+  return [];
+}
 type StudentFormState = {
-  admissionNumber: string;
   firstName: string;
   middleName: string;
   lastName: string;
@@ -109,8 +146,9 @@ type StudentFormState = {
   gender: string;
   bloodGroup: string;
   classSectionId: string;
-  active: boolean;
 };
+
+type StudentStatusFilter = "ALL" | StudentStatus;
 
 export function StudentsPage() {
   const { user } = useAuth();
@@ -127,6 +165,19 @@ export function StudentsPage() {
   const [students, setStudents] = useState<Student[]>([]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [statusFilter, setStatusFilter] =
+    useState<StudentStatusFilter>("ALL");
+  const [statusCounts, setStatusCounts] = useState<Record<StudentStatus, number>>({
+    ACTIVE: 0,
+    INACTIVE: 0,
+    WITHDRAWN: 0,
+    TRANSFERRED: 0,
+    GRADUATED: 0,
+  });
+  const [statusCountsLoading, setStatusCountsLoading] = useState(false);
+  const [statusCountsError, setStatusCountsError] = useState("");
+  const [statusStudent, setStatusStudent] = useState<Student | null>(null);
 
   const [isLoadingAcademicYears, setIsLoadingAcademicYears] = useState(true);
   const [isLoadingStandards, setIsLoadingStandards] = useState(true);
@@ -157,7 +208,7 @@ export function StudentsPage() {
   const academicYearsRequestId = useRef(0);
   const standardsRequestId = useRef(0);
   const sectionsInFlight = useRef<string | null>(null);
-  const studentsInFlight = useRef<number | null>(null);
+  const studentsInFlight = useRef<string | null>(null);
   const academicYearsInFlight = useRef(false);
   const standardsInFlight = useRef(false);
   const profileController = useRef<AbortController | null>(null);
@@ -178,14 +229,13 @@ export function StudentsPage() {
   );
   const totalPages = Math.max(
     1,
-    Math.ceil(filteredStudents.length / PAGE_SIZE),
+    Math.ceil(filteredStudents.length / pageSize),
   );
   const currentPage = Math.min(page, totalPages);
   const visibleStudents = filteredStudents.slice(
-    (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE,
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize,
   );
-  const activeStudents = students.filter((student) => student.active).length;
 
   // The loaders are stable for this page lifecycle; rerunning them when their
   // implementations are recreated would duplicate the initial requests.
@@ -193,6 +243,8 @@ export function StudentsPage() {
   useEffect(() => {
     void loadAcademicYears();
     void loadStandards();
+    void loadStudentsByFilter("ALL", null);
+    void loadStatusCounts(null);
     return () => {
       academicYearsInFlight.current = false;
       standardsInFlight.current = false;
@@ -306,15 +358,28 @@ export function StudentsPage() {
     }
   }
 
-  async function loadStudentsForSection(classSectionId: number) {
-    if (studentsInFlight.current === classSectionId) return;
+  async function loadStudentsByFilter(
+    status: StudentStatusFilter,
+    classSectionId: number | null,
+  ) {
+    const requestKey = `${classSectionId ?? "all"}:${status}`;
+    if (studentsInFlight.current === requestKey) return;
     const requestId = ++studentsRequestId.current;
-    studentsInFlight.current = classSectionId;
+    studentsInFlight.current = requestKey;
     setIsLoadingStudents(true);
     setStudentsError("");
     setStudents([]);
     try {
-      const response = await getStudentsByClassSection(classSectionId);
+      const response =
+        classSectionId !== null
+          ? status === "ALL"
+            ? await getStudentsByClassSection(classSectionId)
+            : await getStudentsByClassSection(classSectionId, {
+                params: { status },
+              })
+          : status === "ALL"
+            ? await getAllStudents()
+            : await getStudentsByStatus(status);
       if (requestId !== studentsRequestId.current) return;
       setStudents(normalizeList<Student>(response.data));
       setPage(1);
@@ -327,6 +392,38 @@ export function StudentsPage() {
         studentsInFlight.current = null;
         setIsLoadingStudents(false);
       }
+    }
+  }
+
+  async function loadStatusCounts(classSectionId: number | null) {
+    setStatusCountsLoading(true);
+    setStatusCountsError("");
+    try {
+      const statuses: StudentStatus[] = [
+        "ACTIVE",
+        "INACTIVE",
+        "WITHDRAWN",
+        "TRANSFERRED",
+        "GRADUATED",
+      ];
+      const responses = await Promise.all(
+        statuses.map((status) =>
+          classSectionId === null
+            ? getStudentCountByStatus(status)
+            : getClassSectionStudentCountByStatus(classSectionId, status),
+        ),
+      );
+      setStatusCounts(
+        Object.fromEntries(
+          statuses.map((status, index) => [status, responses[index].data]),
+        ) as Record<StudentStatus, number>,
+      );
+    } catch (loadError) {
+      setStatusCountsError(
+        getErrorMessage(loadError, "Unable to load student status counts."),
+      );
+    } finally {
+      setStatusCountsLoading(false);
     }
   }
 
@@ -344,6 +441,8 @@ export function StudentsPage() {
     setStudentsError("");
     setSearch("");
     setPage(1);
+    void loadStudentsByFilter(statusFilter, null);
+    void loadStatusCounts(null);
   }
 
   function clearStandardAndSection() {
@@ -375,7 +474,8 @@ export function StudentsPage() {
     setStudentsError("");
     setSearch("");
     setPage(1);
-    void loadStudentsForSection(section.id);
+    void loadStudentsByFilter(statusFilter, section.id);
+    void loadStatusCounts(section.id);
   }
 
   function openStudentProfile(student: Student) {
@@ -632,7 +732,8 @@ export function StudentsPage() {
       const sectionId = selectedClassSectionId;
       setFormStudent(null);
       setNotice("Student updated successfully.");
-      if (sectionId !== null) await loadStudentsForSection(sectionId);
+      await loadStudentsByFilter(statusFilter, sectionId);
+      await loadStatusCounts(sectionId);
     } catch (saveError) {
       setEditError(getErrorMessage(saveError, "Unable to update student."));
     } finally {
@@ -659,25 +760,83 @@ export function StudentsPage() {
       <div className="student-stat-grid">
         <StudentStat
           icon={<UsersRound size={18} />}
-          label="Selected Students"
-          value={students.length}
+          label="Total Students"
+          value={statusCountsLoading ? "…" : Object.values(statusCounts).reduce((total, value) => total + value, 0)}
+          status="ALL"
+          onStatusChange={(status) => {
+            setStatusFilter(status);
+            setPage(1);
+            void loadStudentsByFilter(status, selectedClassSectionId);
+          }}
         />
         <StudentStat
-          icon={<GraduationCap size={18} />}
+          icon={<CheckCircle2 size={18} />}
           label="Active Students"
-          value={activeStudents}
+          value={statusCountsLoading ? "…" : statusCounts.ACTIVE}
+          status="ACTIVE"
+          onStatusChange={(status) => {
+            setStatusFilter(status);
+            setPage(1);
+            void loadStudentsByFilter(status, selectedClassSectionId);
+          }}
         />
         <StudentStat
-          icon={<UsersRound size={18} />}
+          icon={<CircleAlert size={18} />}
           label="Inactive Students"
-          value={students.length - activeStudents}
+          value={statusCountsLoading ? "…" : statusCounts.INACTIVE}
+          status="INACTIVE"
+          onStatusChange={(status) => {
+            setStatusFilter(status);
+            setPage(1);
+            void loadStudentsByFilter(status, selectedClassSectionId);
+          }}
+        />
+        <StudentStat
+          icon={<UserX size={18} />}
+          label="Withdrawn Students"
+          value={statusCountsLoading ? "…" : statusCounts.WITHDRAWN}
+          status="WITHDRAWN"
+          onStatusChange={(status) => {
+            setStatusFilter(status);
+            setPage(1);
+            void loadStudentsByFilter(status, selectedClassSectionId);
+          }}
+        />
+        <StudentStat
+          icon={<ArrowRightLeft size={18} />}
+          label="Transferred Students"
+          value={statusCountsLoading ? "…" : statusCounts.TRANSFERRED}
+          status="TRANSFERRED"
+          onStatusChange={(status) => {
+            setStatusFilter(status);
+            setPage(1);
+            void loadStudentsByFilter(status, selectedClassSectionId);
+          }}
         />
         <StudentStat
           icon={<GraduationCap size={18} />}
-          label="Standards"
-          value={standards.length}
+          label="Graduated Students"
+          value={statusCountsLoading ? "…" : statusCounts.GRADUATED}
+          status="GRADUATED"
+          onStatusChange={(status) => {
+            setStatusFilter(status);
+            setPage(1);
+            void loadStudentsByFilter(status, selectedClassSectionId);
+          }}
         />
       </div>
+      <p className="student-directory-count-context">
+        {selectedClassSectionId === null
+          ? "Status counts: school-wide"
+          : "Status counts: selected standard and section"}
+      </p>
+      {statusCountsError && (
+        <DirectoryError
+          isRetryDisabled={statusCountsLoading}
+          message={statusCountsError}
+          onRetry={() => void loadStatusCounts(selectedClassSectionId)}
+        />
+      )}
 
       <section className="panel student-directory-filter-card">
         <div className="student-directory-filter-top">
@@ -822,17 +981,55 @@ export function StudentsPage() {
             )}
           </h2>
           <div className="student-directory-table-tools">
+            <label className="student-status-filter">
+              <span className="visually-hidden">Student status</span>
+              <select
+                aria-label="Student status"
+                onChange={(event) => {
+                  const nextStatus = event.target.value as StudentStatusFilter;
+                  setStatusFilter(nextStatus);
+                  setPage(1);
+                  void loadStudentsByFilter(
+                    nextStatus,
+                    selectedClassSectionId,
+                  );
+                }}
+                value={statusFilter}
+              >
+                <option value="ALL">All Students</option>
+                <option value="ACTIVE">Active</option>
+                <option value="INACTIVE">Inactive</option>
+                <option value="WITHDRAWN">Withdrawn</option>
+                <option value="TRANSFERRED">Transferred</option>
+                <option value="GRADUATED">Graduated</option>
+              </select>
+            </label>
             <label className="search-box student-directory-search">
               <Search size={15} />
               <input
+                aria-label="Search by student name or admission number"
                 onChange={(event) => {
                   setSearch(event.target.value);
                   setPage(1);
                 }}
-                placeholder="Search students"
+                placeholder="Name or admission number"
                 value={search}
               />
             </label>
+            {(statusFilter !== "ALL" || search.trim()) && (
+              <button
+                className="secondary-button student-directory-clear"
+                onClick={() => {
+                  setStatusFilter("ALL");
+                  setSearch("");
+                  setPage(1);
+                  void loadStudentsByFilter("ALL", selectedClassSectionId);
+                }}
+                type="button"
+              >
+                Clear
+              </button>
+            )}
             <span className="student-directory-result-count">
               {filteredStudents.length} results
             </span>
@@ -844,25 +1041,11 @@ export function StudentsPage() {
             message={studentsError}
             onRetry={() => {
               if (selectedClassSectionId !== null)
-                void loadStudentsForSection(selectedClassSectionId);
+                void loadStudentsByFilter(statusFilter, selectedClassSectionId);
+              else
+                void loadStudentsByFilter(statusFilter, null);
             }}
           />
-        ) : selectedClassSectionId === null ? (
-          <p className="student-directory-table-empty">
-            {isLoadingAcademicYears
-              ? "Loading academic years..."
-              : academicYears.length === 0
-                ? "No academic years available."
-                : academicYearId === null
-                  ? "Select an academic year to view students."
-                  : isLoadingStandards
-                    ? "Loading standards..."
-                    : standards.length === 0
-                      ? "No standards available."
-                      : selectedStandardId === null
-                        ? "Select a standard to view students."
-                        : "Select a section to view students."}
-          </p>
         ) : isLoadingStudents ? (
           <p className="student-directory-table-empty">Loading students...</p>
         ) : filteredStudents.length === 0 ? (
@@ -872,44 +1055,74 @@ export function StudentsPage() {
               : "No students match your search."}
           </p>
         ) : (
-          <>
-            <StudentTable
-              canManage={canManage}
-              onEdit={(student) => {
-                setEditError("");
-                setFormStudent(student);
-              }}
-              onView={openStudentProfile}
-              students={visibleStudents}
-            />
-            {filteredStudents.length > PAGE_SIZE && (
-              <div className="student-pagination">
-                <span>
-                  Page {currentPage} of {totalPages}
-                </span>
-                <div>
-                  <button
-                    className="secondary-button"
-                    disabled={currentPage === 1}
-                    onClick={() => setPage((current) => current - 1)}
-                    type="button"
-                  >
-                    Previous
-                  </button>
-                  <button
-                    className="secondary-button"
-                    disabled={currentPage === totalPages}
-                    onClick={() => setPage((current) => current + 1)}
-                    type="button"
-                  >
-                    Next
-                  </button>
-                </div>
-              </div>
-            )}
-          </>
+          <StudentTable
+            canManage={canManage}
+            onManage={setStatusStudent}
+            onEdit={(student) => {
+              setEditError("");
+              setFormStudent(student);
+            }}
+            onView={openStudentProfile}
+            students={visibleStudents}
+          />
         )}
+        <div className="student-pagination">
+          <span className="student-pagination-range">
+            {filteredStudents.length === 0
+              ? "Showing 0 students"
+              : `Showing ${(currentPage - 1) * pageSize + 1}-${Math.min(
+                  currentPage * pageSize,
+                  filteredStudents.length,
+                )} of ${filteredStudents.length} students`}
+          </span>
+          <label className="student-page-size">
+            <span>Rows per page:</span>
+            <select
+              aria-label="Rows per page"
+              onChange={(event) => {
+                setPageSize(Number(event.target.value));
+                setPage(1);
+              }}
+              value={pageSize}
+            >
+              {[10, 25, 50, 100].map((size) => (
+                <option key={size} value={size}>{size}</option>
+              ))}
+            </select>
+          </label>
+          <div className="student-pagination-controls" aria-label="Pagination">
+            <button aria-label="First page" title="First page" className="secondary-button" disabled={currentPage === 1} onClick={() => setPage(1)} type="button"><ChevronsLeft size={14} /></button>
+            <button aria-label="Previous page" title="Previous page" className="secondary-button" disabled={currentPage === 1} onClick={() => setPage((current) => Math.max(1, current - 1))} type="button"><ChevronLeft size={14} /></button>
+            {Array.from({ length: totalPages }, (_, index) => index + 1)
+              .filter((pageNumber) => pageNumber === 1 || pageNumber === totalPages || Math.abs(pageNumber - currentPage) <= 1)
+              .map((pageNumber, index, pages) => (
+                <span className="student-page-number-slot" key={pageNumber}>
+                  {index > 0 && pageNumber - pages[index - 1] > 1 && <span className="student-page-ellipsis">…</span>}
+                  <button className={pageNumber === currentPage ? "secondary-button active" : "secondary-button"} aria-current={pageNumber === currentPage ? "page" : undefined} onClick={() => setPage(pageNumber)} type="button">{pageNumber}</button>
+                </span>
+              ))}
+            <button aria-label="Next page" title="Next page" className="secondary-button" disabled={currentPage === totalPages} onClick={() => setPage((current) => Math.min(totalPages, current + 1))} type="button"><ChevronRight size={14} /></button>
+            <button aria-label="Last page" title="Last page" className="secondary-button" disabled={currentPage === totalPages} onClick={() => setPage(totalPages)} type="button"><ChevronsRight size={14} /></button>
+          </div>
+          <span className="student-pagination-page-count">
+            Page {currentPage} of {totalPages}
+          </span>
+        </div>
       </section>
+
+      {statusStudent && (
+        <ChangeStudentStatusModal
+          onClose={() => setStatusStudent(null)}
+          onSuccess={(message) => {
+            setStatusStudent(null);
+            setNotice(message);
+            window.dispatchEvent(new Event("school-erp:students-updated"));
+            void loadStudentsByFilter(statusFilter, selectedClassSectionId);
+            void loadStatusCounts(selectedClassSectionId);
+          }}
+          student={statusStudent}
+        />
+      )}
 
       {formStudent && (
         <div className="dialog-backdrop" role="presentation">
@@ -970,19 +1183,161 @@ function StudentStat({
   icon,
   label,
   value,
+  status,
+  onStatusChange,
 }: {
   icon: ReactNode;
   label: string;
-  value: number;
+  value: string | number;
+  status: StudentStatusFilter;
+  onStatusChange: (status: StudentStatusFilter) => void;
 }) {
   return (
-    <article className="stat-card student-summary-card student-directory-stat">
+    <button
+      className="stat-card student-summary-card student-directory-stat"
+      onClick={() => onStatusChange(status)}
+      type="button"
+      aria-label={`Filter students by ${label}`}
+    >
       <div className="stat-icon purple">{icon}</div>
       <div>
         <span>{label}</span>
         <strong>{value}</strong>
       </div>
-    </article>
+    </button>
+  );
+}
+
+function ChangeStudentStatusModal({
+  student,
+  onClose,
+  onSuccess,
+}: {
+  student: Student;
+  onClose: () => void;
+  onSuccess: (message: string) => void;
+}) {
+  const currentStatus = getStudentStatus(student);
+  const availableStatuses = getAvailableStatuses(currentStatus);
+  const [newStatus, setNewStatus] = useState<StudentStatus | "">("");
+  const [reason, setReason] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (isSubmitting) return;
+    if (!newStatus) {
+      setError("Select a new student status.");
+      return;
+    }
+    if (!reason.trim()) {
+      setError("A reason is mandatory.");
+      return;
+    }
+    if (reason.length > 500) {
+      setError("The reason cannot exceed 500 characters.");
+      return;
+    }
+    setIsSubmitting(true);
+    setError("");
+    try {
+      await changeStudentStatus(student.id, newStatus, reason.trim());
+      onSuccess(
+        `${getStudentName(student)} status changed to ${getStatusLabel(newStatus)}.`,
+      );
+    } catch (submitError) {
+      setError(getErrorMessage(submitError, "Unable to change student status."));
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="dialog-backdrop" role="presentation">
+      <section
+        aria-labelledby="change-status-title"
+        aria-modal="true"
+        className="dialog-card student-status-modal"
+        role="dialog"
+      >
+        <div className="dialog-heading">
+          <div>
+            <p className="eyebrow">Manage Student Status</p>
+            <h2 id="change-status-title">{getStudentName(student)}</h2>
+          </div>
+          <button
+            aria-label="Close status dialog"
+            className="icon-button"
+            onClick={onClose}
+            type="button"
+          >
+            <X size={16} />
+          </button>
+        </div>
+        <dl className="student-status-details">
+          <div><dt>Admission Number</dt><dd>{student.admissionNumber}</dd></div>
+          <div><dt>Academic Year</dt><dd>{student.academicYear || "-"}</dd></div>
+          <div><dt>Standard</dt><dd>{student.standardName || "-"}</dd></div>
+          <div><dt>Section</dt><dd>{student.sectionName || "-"}</dd></div>
+          <div><dt>Current Status</dt><dd><StudentStatusBadge status={currentStatus} /></dd></div>
+        </dl>
+        {availableStatuses.length === 0 ? (
+          <p className="student-status-warning">
+            This status is final for this module and cannot be changed directly.
+          </p>
+        ) : (
+          <form onSubmit={(event) => void submit(event)}>
+            <label className="student-status-field">
+              <span>New status</span>
+              <select
+                onChange={(event) =>
+                  setNewStatus(event.target.value as StudentStatus | "")
+                }
+                value={newStatus}
+              >
+                <option value="">Select status</option>
+                {availableStatuses.map((status) => (
+                  <option key={status} value={status}>
+                    {getStatusLabel(status)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {(newStatus === "WITHDRAWN" || newStatus === "TRANSFERRED") && (
+              <p className="student-status-warning" role="alert">
+                The student will be excluded from active student lists and cannot
+                be directly reactivated through this module.
+              </p>
+            )}
+            <label className="student-status-field">
+              <span>Reason</span>
+              <textarea
+                maxLength={500}
+                onChange={(event) => setReason(event.target.value)}
+                placeholder="Enter a reason for this status change"
+                rows={4}
+                value={reason}
+              />
+              <small>{reason.length}/500 characters</small>
+            </label>
+            {error && <p className="student-status-error" role="alert">{error}</p>}
+            <div className="form-actions">
+              <button className="secondary-button" onClick={onClose} type="button">
+                Cancel
+              </button>
+              <button
+                className="primary-button"
+                disabled={isSubmitting}
+                type="submit"
+              >
+                {isSubmitting ? "Changing..." : "Confirm Status Change"}
+              </button>
+            </div>
+          </form>
+        )}
+      </section>
+    </div>
   );
 }
 
@@ -991,11 +1346,13 @@ function StudentTable({
   canManage,
   onView,
   onEdit,
+  onManage,
 }: {
   students: Student[];
   canManage: boolean;
   onView: (student: Student) => void;
   onEdit: (student: Student) => void;
+  onManage: (student: Student) => void;
 }) {
   return (
     <div className="teacher-table-wrap student-directory-table-scroll">
@@ -1031,39 +1388,43 @@ function StudentTable({
                 <td>{student.standardName || "-"}</td>
                 <td>{student.sectionName || "-"}</td>
                 <td>{student.academicYear || "-"}</td>
-                <td>{student.gender || "-"}</td>
+                <td>{student.gender ? student.gender.charAt(0) + student.gender.slice(1).toLowerCase() : "-"}</td>
                 <td>{formatDate(student.dateOfBirth)}</td>
                 <td>{student.bloodGroup || "-"}</td>
                 <td>
-                  <span
-                    className={
-                      student.active
-                        ? "status-badge active"
-                        : "status-badge inactive"
-                    }
-                  >
-                    {student.active ? "Active" : "Inactive"}
-                  </span>
+                  <StudentStatusBadge status={getStudentStatus(student)} />
                 </td>
                 <td>
                   <div className="table-actions">
                     <button
                       aria-label={`View ${name}`}
                       onClick={() => onView(student)}
-                      title="View"
+                      title="View student"
                       type="button"
                     >
-                      <Eye size={14} /> View
+                      <Eye size={15} />
                     </button>
                     {canManage && (
-                      <button
-                        aria-label={`Edit ${name}`}
-                        onClick={() => onEdit(student)}
-                        title="Edit"
-                        type="button"
-                      >
-                        <Pencil size={15} />
-                      </button>
+                      <>
+                        <button
+                          aria-label={`Edit ${name}`}
+                          onClick={() => onEdit(student)}
+                          title="Edit student"
+                          type="button"
+                        >
+                          <Pencil size={15} />
+                        </button>
+                        {["ACTIVE", "INACTIVE"].includes(getStudentStatus(student)) && (
+                          <button
+                            aria-label={`Manage status for ${name}`}
+                            onClick={() => onManage(student)}
+                            title="Manage status"
+                            type="button"
+                          >
+                            <Settings size={15} />
+                          </button>
+                        )}
+                      </>
                     )}
                   </div>
                 </td>
@@ -1144,15 +1505,7 @@ function StudentProfileModal({
                   }}
                 >
                   <span>{student.admissionNumber}</span>
-                  <span
-                    className={
-                      student.active
-                        ? "status-badge active"
-                        : "status-badge inactive"
-                    }
-                  >
-                    {student.active ? "Active" : "Inactive"}
-                  </span>
+                  <StudentStatusBadge status={getStudentStatus(student)} />
                   <span>
                     {[student.standardName, student.sectionName]
                       .filter(Boolean)
@@ -1219,11 +1572,7 @@ function StudentProfileModal({
                 <div className="student-profile-basic-field">
                   <dt>Status</dt>
                   <dd>
-                    <span
-                      className={`student-profile-basic-status ${data.basic.active ? "active" : "inactive"}`}
-                    >
-                      {data.basic.active ? "Active" : "Inactive"}
-                    </span>
+                    <StudentStatusBadge status={getStudentStatus(data.basic)} />
                   </dd>
                 </div>
               </dl>
@@ -1607,8 +1956,6 @@ function StudentForm({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors: Record<string, string> = {};
-    if (!values.admissionNumber.trim())
-      nextErrors.admissionNumber = "Admission number is required.";
     if (!values.firstName.trim())
       nextErrors.firstName = "First name is required.";
     if (!values.lastName.trim()) nextErrors.lastName = "Last name is required.";
@@ -1622,15 +1969,13 @@ function StudentForm({
     if (Object.keys(nextErrors).length > 0) return;
 
     await onSubmit({
-      admissionNumber: values.admissionNumber.trim(),
       firstName: values.firstName.trim(),
       middleName: values.middleName.trim() || undefined,
       lastName: values.lastName.trim(),
       dateOfBirth: values.dateOfBirth,
-      gender: values.gender,
+      gender: values.gender.toUpperCase(),
       bloodGroup: values.bloodGroup || undefined,
       classSectionId: Number(values.classSectionId),
-      active: values.active,
     });
   }
 
@@ -1639,13 +1984,10 @@ function StudentForm({
       <div className="student-form-section">
         <p className="eyebrow">Admission information</p>
         <div className="teacher-form-grid">
-          <StudentField label="Admission Number" error={errors.admissionNumber}>
+          <StudentField label="Admission Number">
             <input
-              maxLength={30}
-              onChange={(event) =>
-                updateField("admissionNumber", event.target.value)
-              }
-              value={values.admissionNumber}
+              readOnly
+              value={student.admissionNumber}
             />
           </StudentField>
           <StudentField
@@ -1655,6 +1997,7 @@ function StudentForm({
             <input
               inputMode="numeric"
               min="1"
+              disabled={getStudentStatus(student) !== "ACTIVE"}
               onChange={(event) =>
                 updateField("classSectionId", event.target.value)
               }
@@ -1733,16 +2076,8 @@ function StudentForm({
       <div className="student-form-section">
         <p className="eyebrow">Status</p>
         <div className="teacher-form-grid">
-          <StudentField label="Active status">
-            <select
-              onChange={(event) =>
-                updateField("active", event.target.value === "true")
-              }
-              value={String(values.active)}
-            >
-              <option value="true">Active</option>
-              <option value="false">Inactive</option>
-            </select>
+          <StudentField label="Current Status">
+            <input readOnly value={getStatusLabel(getStudentStatus(student))} />
           </StudentField>
         </div>
       </div>
@@ -1768,7 +2103,6 @@ function StudentField({
   children: ReactNode;
 }) {
   const requiredLabels = [
-    "Admission Number",
     "Class / Section ID",
     "First Name",
     "Last Name",
@@ -1789,15 +2123,15 @@ function StudentField({
 
 function getFormState(student: Student): StudentFormState {
   return {
-    admissionNumber: student.admissionNumber ?? "",
     firstName: student.firstName ?? "",
     middleName: student.middleName ?? "",
     lastName: student.lastName ?? "",
     dateOfBirth: student.dateOfBirth ?? "",
-    gender: student.gender ?? "",
+    gender: genders.find(
+      (gender) => gender.toUpperCase() === student.gender?.toUpperCase(),
+    ) ?? student.gender ?? "",
     bloodGroup: student.bloodGroup ?? "",
     classSectionId: String(student.classSectionId ?? ""),
-    active: student.active ?? true,
   };
 }
 

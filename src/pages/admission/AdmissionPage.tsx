@@ -54,7 +54,6 @@ export function AdmissionPage() {
     changeStandard,
     selectSection,
     updateStudentField,
-    checkAdmissionNumber,
     saveStudent,
     selectFee,
     saveAddress,
@@ -142,7 +141,7 @@ export function AdmissionPage() {
           <span className="admission-success-icon"><Check size={28} /></span>
           <p className="admission-eyebrow">Admission complete</p>
           <h1 id="admission-success-title">Student admitted successfully</h1>
-          <p>The admission number / ID is <strong>{success.identifier}</strong>.</p>
+          <p role="status">Student admitted successfully! Admission Number: <strong>{success.admissionNumber}</strong></p>
           <div className="admission-success-actions">
             <button className="primary-button" onClick={() => { admitAnotherStudent(); setStep(0); setConfirmed(false); }} type="button">
               Admit Another Student
@@ -210,7 +209,6 @@ export function AdmissionPage() {
             standard={currentStandard}
             section={currentSection}
             onChange={updateStudentField}
-            onAdmissionNumberBlur={() => checkAdmissionNumber(studentForm.admissionNumber)}
           />
         )}
         {step === 2 && (

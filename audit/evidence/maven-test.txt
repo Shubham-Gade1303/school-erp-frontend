@@ -1,0 +1,47 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.schooleERP:school-erp-backend >------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ school-erp-backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ school-erp-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 214 source files with javac [debug parameters release 17] to target\classes
+[INFO] /C:/Users/gadep/AppData/Local/Temp/vscode-agent-codex-sandbox-8ThAPk/school-erp-audit-backend/src/main/java/com/schooleERP/ServiceImpl/DocumentServiceImpl.java: Some input files use or override a deprecated API.
+[INFO] /C:/Users/gadep/AppData/Local/Temp/vscode-agent-codex-sandbox-8ThAPk/school-erp-audit-backend/src/main/java/com/schooleERP/ServiceImpl/DocumentServiceImpl.java: Recompile with -Xlint:deprecation for details.
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/gadep/AppData/Local/Temp/vscode-agent-codex-sandbox-8ThAPk/school-erp-audit-backend/src/main/java/com/schooleERP/ServiceImpl/UserServiceImpl.java:[120,34] cannot find symbol
+  symbol:   method getUsername()
+  location: variable request of type com.schooleERP.dto.UserUpdateRequest
+[ERROR] /C:/Users/gadep/AppData/Local/Temp/vscode-agent-codex-sandbox-8ThAPk/school-erp-audit-backend/src/main/java/com/schooleERP/ServiceImpl/UserServiceImpl.java:[219,24] cannot find symbol
+  symbol:   method getCurrentPassword()
+  location: variable request of type com.schooleERP.dto.ChangePasswordRequest
+[INFO] 2 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  46.775 s
+[INFO] Finished at: 2026-12-03T11:14:06+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project school-erp-backend: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/gadep/AppData/Local/Temp/vscode-agent-codex-sandbox-8ThAPk/school-erp-audit-backend/src/main/java/com/schooleERP/ServiceImpl/UserServiceImpl.java:[120,34] cannot find symbol
+[ERROR]   symbol:   method getUsername()
+[ERROR]   location: variable request of type com.schooleERP.dto.UserUpdateRequest
+[ERROR] /C:/Users/gadep/AppData/Local/Temp/vscode-agent-codex-sandbox-8ThAPk/school-erp-audit-backend/src/main/java/com/schooleERP/ServiceImpl/UserServiceImpl.java:[219,24] cannot find symbol
+[ERROR]   symbol:   method getCurrentPassword()
+[ERROR]   location: variable request of type com.schooleERP.dto.ChangePasswordRequest
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
