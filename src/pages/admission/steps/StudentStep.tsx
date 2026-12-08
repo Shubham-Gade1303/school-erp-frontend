@@ -139,7 +139,7 @@ export function StudentStep({
         </Field>
         {savedStudent && (
           <div aria-live="polite" className="student-saved-message" role="status">
-            Student admitted successfully! Admission Number: {savedStudent.admissionNumber}
+            Student profile saved. Admission Number: {savedStudent.admissionNumber}
           </div>
         )}
       </div>

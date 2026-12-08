@@ -9,6 +9,7 @@ import type {
   FeePayment,
   Standard,
   StudentAdmissionRequest,
+  StudentAdmissionResponse,
   StudentFee,
 } from "../types/admission";
 
@@ -113,5 +114,13 @@ export const createFeePayment = (data: FeePayment) =>
   axiosClient.post<FeePayment>("/fee-payments", data);
 export const updateFeePayment = (id: number, data: FeePayment) =>
   axiosClient.put<FeePayment>(`/fee-payments/${id}`, data);
-export const createStudentAdmission = (data: StudentAdmissionRequest) =>
-  axiosClient.post("/student-admissions", data);
+export const createStudentAdmission = (request: StudentAdmissionRequest) =>
+  axiosClient.post<StudentAdmissionResponse>("/student-admissions", request);
+export const updateStudentAdmission = (
+  id: number,
+  request: StudentAdmissionRequest,
+) =>
+  axiosClient.put<StudentAdmissionResponse>(
+    `/student-admissions/${id}`,
+    request,
+  );

@@ -14,6 +14,7 @@ import {
   replaceDocumentFile,
   updateDocument,
   updateFeePayment,
+  updateStudentAdmission,
   updateStudentAddress,
   updateStudentFee,
 } from "../../../services/admissionService";
@@ -31,6 +32,7 @@ import type {
   FeePayment,
   Standard,
   StudentAdmissionRequest,
+  StudentAdmissionResponse,
   StudentFee,
 } from "../../../types/admission";
 import type { StudentRequest, StudentResponse } from "../../../types/student";
@@ -57,10 +59,6 @@ export type AdmissionWorkflow = {
   admissionDate: string;
   admissionStatus: string;
   remarks: string;
-};
-
-export type AdmissionSuccess = {
-  admissionNumber: string;
 };
 
 const initialWorkflow = (): AdmissionWorkflow => ({
@@ -132,7 +130,8 @@ export function useAdmissionWorkflow() {
   const [sectionsLoading, setSectionsLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState<AdmissionSuccess | null>(null);
+  const [savedAdmission, setSavedAdmission] =
+    useState<StudentAdmissionResponse | null>(null);
 
   const sectionsRequestId = useRef(0);
   const paymentsRequestId = useRef(0);
@@ -618,8 +617,8 @@ export function useAdmissionWorkflow() {
     setSaving(true);
     setError("");
     try {
-      await createStudentAdmission(request);
-      setSuccess({ admissionNumber: selectedStudent.admissionNumber });
+      const response = await createStudentAdmission(request);
+      setSavedAdmission(response.data);
       return true;
     } catch (submitError) {
       setError(getErrorMessage(submitError, "Unable to submit the admission."));
@@ -629,6 +628,24 @@ export function useAdmissionWorkflow() {
       setSaving(false);
     }
   }
+
+  const confirmPendingAdmission = () =>
+    runSave(async () => {
+      if (!savedAdmission) {
+        throw new Error("Save the pending admission before confirming it.");
+      }
+      const request: StudentAdmissionRequest = {
+        studentId: savedAdmission.studentId,
+        academicYearId: savedAdmission.academicYearId,
+        standardId: savedAdmission.standardId,
+        classSectionId: savedAdmission.classSectionId,
+        admissionDate: savedAdmission.admissionDate,
+        admissionStatus: "ACTIVE",
+        remarks: savedAdmission.remarks,
+      };
+      const response = await updateStudentAdmission(savedAdmission.id, request);
+      setSavedAdmission(response.data);
+    });
 
   function admitAnotherStudent() {
     resetPlacementData();
@@ -645,7 +662,7 @@ export function useAdmissionWorkflow() {
       admissionStatus: "PENDING",
       remarks: "",
     }));
-    setSuccess(null);
+    setSavedAdmission(null);
     setError("");
   }
 
@@ -672,8 +689,7 @@ export function useAdmissionWorkflow() {
     saving,
     error,
     setError,
-    success,
-    setSuccess,
+    savedAdmission,
     changeAcademicYear,
     changeStandard,
     selectSection,
@@ -686,6 +702,7 @@ export function useAdmissionWorkflow() {
     saveFee,
     savePayment,
     submitAdmission,
+    confirmPendingAdmission,
     admitAnotherStudent,
     loadSections,
   };

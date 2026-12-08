@@ -107,3 +107,8 @@ export interface StudentAdmissionRequest {
   admissionStatus: string;
   remarks?: string;
 }
+
+export interface StudentAdmissionResponse extends StudentAdmissionRequest {
+  id: number;
+  admissionNumber: string;
+}

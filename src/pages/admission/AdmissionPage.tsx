@@ -49,7 +49,7 @@ export function AdmissionPage() {
     saving,
     error,
     setError,
-    success,
+    savedAdmission,
     changeAcademicYear,
     changeStandard,
     selectSection,
@@ -62,6 +62,7 @@ export function AdmissionPage() {
     saveFee,
     savePayment,
     submitAdmission,
+    confirmPendingAdmission,
     admitAnotherStudent,
   } = admission;
 
@@ -134,18 +135,34 @@ export function AdmissionPage() {
     await submitAdmission();
   }
 
-  if (success) {
+  const enrollmentConfirmed =
+    savedAdmission?.admissionStatus === "ACTIVE" ||
+    savedAdmission?.admissionStatus === "COMPLETED";
+  if (savedAdmission?.admissionStatus === "PENDING" || enrollmentConfirmed) {
     return (
       <main className="admission-page">
+        {error && <p className="admission-message" role="alert"><CircleAlert size={16} /> {error}</p>}
         <section aria-labelledby="admission-success-title" className="admission-success panel">
           <span className="admission-success-icon"><Check size={28} /></span>
-          <p className="admission-eyebrow">Admission complete</p>
-          <h1 id="admission-success-title">Student admitted successfully</h1>
-          <p role="status">Student admitted successfully! Admission Number: <strong>{success.admissionNumber}</strong></p>
+          <p className="admission-eyebrow">{enrollmentConfirmed ? "Admission complete" : "Admission pending"}</p>
+          <h1 id="admission-success-title">{enrollmentConfirmed ? "Student enrolled" : "Admission pending"}</h1>
+          <p role="status">Admission Number: <strong>{savedAdmission.admissionNumber}</strong></p>
           <div className="admission-success-actions">
-            <button className="primary-button" onClick={() => { admitAnotherStudent(); setStep(0); setConfirmed(false); }} type="button">
-              Admit Another Student
-            </button>
+            {savedAdmission.admissionStatus === "PENDING" && (
+              <button
+                className="primary-button"
+                disabled={saving}
+                onClick={() => void confirmPendingAdmission()}
+                type="button"
+              >
+                {saving ? "Confirming…" : "Confirm admission"}
+              </button>
+            )}
+            {enrollmentConfirmed && (
+              <button className="primary-button" onClick={() => { admitAnotherStudent(); setStep(0); setConfirmed(false); }} type="button">
+                Admit Another Student
+              </button>
+            )}
             <button className="secondary-button" onClick={() => navigate("/admin/dashboard")} type="button">
               Go to Dashboard
             </button>
