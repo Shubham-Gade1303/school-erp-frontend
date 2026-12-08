@@ -89,6 +89,16 @@ export interface StudentDisciplinaryRecord {
   recordedDate?: string;
 }
 
+export interface StudentAcademicEnrollment {
+  id: number;
+  academicYear: string;
+  standardName: string;
+  sectionName: string;
+  enrollmentDate: string;
+  endDate: string | null;
+  enrollmentStatus: string;
+}
+
 export interface StudentPromotionHistory {
   id: number;
   studentId: number;

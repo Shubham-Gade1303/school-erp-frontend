@@ -37,6 +37,7 @@ import {
   getAllStudents,
   getClassSectionStudentCountByStatus,
   getStudentCountByStatus,
+  getStudentAcademicHistory,
   getStudentActivitiesParticipation,
   getStudentById,
   getStudentDirectoryDocuments,
@@ -57,6 +58,7 @@ import type {
 } from "../../types/admission";
 import type {
   Student,
+  StudentAcademicEnrollment,
   StudentActivitiesParticipation,
   StudentDisciplinaryRecord,
   StudentMarks,
@@ -74,6 +76,7 @@ type DirectoryStandard = Standard & { displayOrder?: number };
 type ActiveClassSection = ClassSection & { active?: boolean };
 type ProfileSection =
   | "basic"
+  | "enrollments"
   | "marks"
   | "performance"
   | "activities"
@@ -84,6 +87,7 @@ type ProfileSectionStatus = { loading: boolean; error: string };
 type ProfileStatuses = Record<ProfileSection, ProfileSectionStatus>;
 type ProfileData = {
   basic: Student | null;
+  enrollments: StudentAcademicEnrollment[];
   marks: StudentMarks[];
   performance: StudentPerformanceSummary[];
   activities: StudentActivitiesParticipation[];
@@ -95,6 +99,7 @@ type ProfileData = {
 function createProfileStatuses(loading: boolean): ProfileStatuses {
   return {
     basic: { loading, error: "" },
+    enrollments: { loading, error: "" },
     marks: { loading, error: "" },
     performance: { loading, error: "" },
     activities: { loading, error: "" },
@@ -107,6 +112,7 @@ function createProfileStatuses(loading: boolean): ProfileStatuses {
 function createEmptyProfileData(): ProfileData {
   return {
     basic: null,
+    enrollments: [],
     marks: [],
     performance: [],
     activities: [],
@@ -499,6 +505,7 @@ export function StudentsPage() {
         setProfileStudent(data);
       },
     );
+    void loadAcademicHistory(student.id, requestId, controller.signal);
     void loadProfileSection(
       "marks",
       getStudentMarks(student.id, { signal: controller.signal }),
@@ -572,6 +579,16 @@ export function StudentsPage() {
     );
   }
 
+  function loadAcademicHistory(studentId: number, requestId: number, signal: AbortSignal) {
+    return loadProfileSection(
+      "enrollments",
+      getStudentAcademicHistory(studentId, { signal }),
+      requestId,
+      signal,
+      (enrollments) => setProfileData((current) => ({ ...current, enrollments })),
+    );
+  }
+
   async function loadProfileSection<T>(
     section: ProfileSection,
     request: Promise<{ data: T }>,
@@ -627,6 +644,9 @@ export function StudentsPage() {
             setProfileStudent(data);
           },
         );
+        break;
+      case "enrollments":
+        void loadAcademicHistory(profileStudentId, requestId, signal);
         break;
       case "marks":
         void loadProfileSection(
@@ -1580,6 +1600,27 @@ function StudentProfileModal({
           </ProfileSectionCard>
 
           <ProfileSectionCard
+            count={data.enrollments.length}
+            error={statuses.enrollments.error}
+            isLoading={statuses.enrollments.loading}
+            onRetry={() => onRetry("enrollments")}
+            title="Academic History"
+          >
+            <ProfileTable headers={["Academic Year", "Standard", "Section", "Start Date", "End Date", "Status"]}>
+              {data.enrollments.map((enrollment) => (
+                <tr key={enrollment.id}>
+                  <td>{enrollment.academicYear}</td>
+                  <td>{enrollment.standardName}</td>
+                  <td>{enrollment.sectionName}</td>
+                  <td>{formatProfileDate(enrollment.enrollmentDate)}</td>
+                  <td>{enrollment.endDate ? formatProfileDate(enrollment.endDate) : "Open"}</td>
+                  <td>{enrollment.enrollmentStatus.replaceAll("_", " ")}</td>
+                </tr>
+              ))}
+            </ProfileTable>
+          </ProfileSectionCard>
+
+          <ProfileSectionCard
             count={data.marks.length}
             error={statuses.marks.error}
             isLoading={statuses.marks.loading}
@@ -1898,6 +1939,7 @@ function ProfileTable({
 function profileSectionTitle(section: ProfileSection) {
   const titles: Record<ProfileSection, string> = {
     basic: "Basic Information",
+    enrollments: "Academic History",
     marks: "Marks",
     performance: "Performance Summary",
     activities: "Activities",
