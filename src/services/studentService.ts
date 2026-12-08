@@ -1,6 +1,7 @@
 import axiosClient from "../API/axiosClient";
 import type { DocumentRecord } from "../types/admission";
 import type {
+  StudentAcademicEnrollment,
   StudentActivitiesParticipation,
   StudentDisciplinaryRecord,
   StudentMarks,
@@ -102,6 +103,13 @@ export function getStudentDisciplinaryRecords(
     | StudentDisciplinaryRecord[]
     | { disciplinaryRecords: StudentDisciplinaryRecord[] }
   >(`/disciplinary-records/student/${studentId}`, options);
+}
+
+export function getStudentAcademicHistory(studentId: number, options?: RequestOptions) {
+  return axiosClient.get<StudentAcademicEnrollment[]>(
+    `/student-academic-enrollments/student/${studentId}`,
+    options,
+  );
 }
 
 export function getStudentPromotionHistory(
